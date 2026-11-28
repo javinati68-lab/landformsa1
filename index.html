@@ -1,0 +1,2262 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mr. Rocha’s English Class: Landforms</title>
+  <!-- Google Fonts: Nunito & Quicksand for kid-friendly high legibility -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Quicksand:wght@600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Nunito', 'Verdana', 'sans-serif'],
+            display: ['Quicksand', 'Nunito', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --shiny-blue: #00a8ff;
+      --shiny-blue-glow: rgba(0, 168, 255, 0.55);
+    }
+
+    body {
+      font-family: 'Nunito', Verdana, sans-serif;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    /* Mandatory Shiny Blue Border around answer boxes, name, date, inputs, selects */
+    .shiny-blue-box {
+      border: 2.5px solid #00a8ff !important;
+      box-shadow: 0 0 10px rgba(0, 168, 255, 0.45), inset 0 0 4px rgba(0, 168, 255, 0.15) !important;
+      transition: box-shadow 0.25s ease, border-color 0.25s ease, transform 0.15s ease;
+    }
+
+    .shiny-blue-box:focus,
+    .shiny-blue-box:focus-within {
+      border-color: #38bdf8 !important;
+      box-shadow: 0 0 16px rgba(0, 168, 255, 0.8), 0 0 4px #00a8ff !important;
+      outline: none;
+    }
+
+    /* Answer States after Check Answers */
+    .answer-correct {
+      border: 3px solid #16a34a !important;
+      box-shadow: 0 0 12px rgba(22, 163, 74, 0.45) !important;
+      background-color: rgba(22, 163, 74, 0.1) !important;
+    }
+
+    .dark .answer-correct {
+      background-color: rgba(22, 163, 74, 0.22) !important;
+    }
+
+    .answer-incorrect {
+      border: 3px solid #dc2626 !important;
+      box-shadow: 0 0 12px rgba(220, 38, 38, 0.45) !important;
+      background-color: rgba(220, 38, 38, 0.08) !important;
+    }
+
+    .dark .answer-incorrect {
+      background-color: rgba(220, 38, 38, 0.22) !important;
+    }
+
+    /* Media container ensuring images and video fit completely and correctly */
+    .media-fit {
+      width: 100%;
+      height: auto;
+      max-height: 520px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* Crossed out option styling in dropdowns */
+    option.used-option {
+      text-decoration: line-through;
+      color: #9ca3af;
+      background-color: #f3f4f6;
+    }
+
+    /* Puzzle Grid & Tiles */
+    .puzzle-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      grid-template-rows: repeat(4, 1fr);
+      gap: 2px;
+      user-select: none;
+      touch-action: manipulation;
+    }
+
+    .puzzle-tile {
+      position: relative;
+      cursor: grab;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      overflow: hidden;
+    }
+
+    .puzzle-tile:active {
+      cursor: grabbing;
+    }
+
+    .puzzle-tile.selected-tile {
+      outline: 3px solid #f59e0b;
+      transform: scale(0.95);
+      z-index: 10;
+    }
+
+    .puzzle-tile.tile-correct {
+      outline: 2.5px solid #16a34a;
+    }
+
+    .puzzle-tile.tile-incorrect {
+      outline: 2.5px solid #dc2626;
+    }
+
+    /* Word Chips for Activity 8 */
+    .word-chip {
+      cursor: grab;
+      user-select: none;
+      touch-action: manipulation;
+      transition: transform 0.12s ease, background-color 0.2s ease;
+    }
+
+    .word-chip:active {
+      cursor: grabbing;
+      transform: scale(0.96);
+    }
+
+    /* Print Styles: Start cleanly at the very top of the page */
+    @media print {
+      @page {
+        margin: 0.4in;
+        size: auto;
+      }
+
+      html, body {
+        background: #ffffff !important;
+        color: #111827 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        height: auto !important;
+        overflow: visible !important;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      #app-shell {
+        padding-top: 0 !important;
+        margin-top: 0 !important;
+      }
+
+      .worksheet-section {
+        display: none !important;
+      }
+
+      #section-results {
+        display: block !important;
+        position: static !important;
+        top: 0 !important;
+        margin-top: 0 !important;
+        padding-top: 0 !important;
+        box-shadow: none !important;
+        border: none !important;
+        background: #ffffff !important;
+        color: #111827 !important;
+      }
+
+      #section-results * {
+        color-adjust: exact !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-sky-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
+
+  <!-- Sticky Top Navigation & Progress Header -->
+  <header class="no-print sticky top-0 z-40 bg-white/95 dark:bg-slate-800/95 backdrop-blur border-b-2 border-sky-200 dark:border-slate-700 shadow-sm">
+    <div class="max-w-5xl mx-auto px-3 sm:px-6 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <!-- Title & Landform Icon -->
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 via-teal-500 to-sky-500 flex items-center justify-center text-white shadow-md shrink-0">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 19l6-11 4 7 3-5 5 9H3z" />
+              <circle cx="17.5" cy="6.5" r="2" fill="currentColor" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="font-display font-extrabold text-base sm:text-xl text-sky-900 dark:text-sky-300 leading-tight">
+              Mr. Rocha’s English Class: <span class="text-emerald-600 dark:text-emerald-400">Landforms</span>
+            </h1>
+            <p class="text-xs text-slate-500 dark:text-slate-400 font-semibold" id="header-step-label">Introduction & Student Info</p>
+          </div>
+        </div>
+
+        <!-- Theme Toggle & Quick Submit -->
+        <div class="flex items-center gap-2">
+          <button id="theme-toggle-btn" type="button" onclick="toggleTheme()" aria-label="Toggle Dark and Light Mode"
+            class="px-3 py-2 rounded-xl font-bold text-xs sm:text-sm flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 dark:bg-slate-700 dark:hover:bg-slate-600 dark:text-amber-300 border border-slate-300 dark:border-slate-600 shadow-sm transition">
+            <span id="theme-icon">🌙</span>
+            <span id="theme-text">Dark Mode</span>
+          </button>
+
+          <button type="button" onclick="submitWorksheet()"
+            class="px-3 py-2 rounded-xl font-extrabold text-xs sm:text-sm bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white shadow-md transition flex items-center gap-1.5">
+            <span>📊</span>
+            <span>Submit Worksheet</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="mt-3">
+        <div class="flex justify-between text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">
+          <span id="progress-text">Step 1 of 9 • 0 of 7 Activities Checked</span>
+          <span id="progress-percent">0%</span>
+        </div>
+        <div class="w-full h-3 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden p-0.5">
+          <div id="progress-bar-fill" class="h-full rounded-full bg-gradient-to-r from-emerald-500 via-sky-500 to-indigo-500 transition-all duration-500" style="width: 11%;"></div>
+        </div>
+        <!-- Step Pills (Scrollable on Mobile) -->
+        <div class="flex items-center gap-1.5 overflow-x-auto pt-2 pb-1 no-scrollbar" id="step-pills"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main id="app-shell" class="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-6 py-6">
+
+    <!-- Toast / Inline Notification Banner -->
+    <div id="toast-banner" class="hidden no-print mb-4 p-3.5 rounded-2xl border-2 font-bold text-sm flex items-center justify-between shadow-md transition-all">
+      <span id="toast-message"></span>
+      <button type="button" onclick="hideToast()" class="ml-3 text-lg leading-none font-black opacity-75 hover:opacity-100">&times;</button>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 0: INTRODUCTION                                   -->
+    <!-- ========================================================= -->
+    <section id="section-0" class="worksheet-section bg-white dark:bg-slate-800 rounded-3xl shadow-lg border border-sky-100 dark:border-slate-700 p-5 sm:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <span class="px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300">
+          Welcome Explorer!
+        </span>
+        <span class="text-sm font-bold text-sky-600 dark:text-sky-400">Earth Science & English • CEFR A1</span>
+      </div>
+
+      <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mb-2">
+        Welcome to Mr. Rocha’s English Class: Landforms! 🏔️🏝️🏜️
+      </h2>
+      <p class="text-slate-600 dark:text-slate-300 text-base sm:text-lg mb-6 leading-relaxed">
+        Today we will watch, read, listen, speak, and solve puzzles to learn about Earth’s amazing <strong>landforms</strong>! Please enter your full name and choose today’s date from the dropdown calendar before you begin.
+      </p>
+
+      <!-- Student Name & Dropdown Calendar -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6 bg-sky-50/70 dark:bg-slate-900/60 p-4 sm:p-5 rounded-2xl border border-sky-200 dark:border-slate-700">
+        <div>
+          <label for="student-name" class="block text-sm font-extrabold text-slate-800 dark:text-slate-200 mb-1.5">
+            🧑‍🎓 Student Full Name:
+          </label>
+          <input type="text" id="student-name" placeholder="Type your name here..."
+            class="shiny-blue-box w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white font-bold text-base" />
+        </div>
+
+        <div>
+          <label for="student-date" class="block text-sm font-extrabold text-slate-800 dark:text-slate-200 mb-1.5">
+            📅 Select Date (Dropdown Calendar):
+          </label>
+          <div class="relative">
+            <input type="date" id="student-date"
+              class="shiny-blue-box w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white font-bold text-base cursor-pointer" />
+          </div>
+          <!-- Quick Dropdown Calendar Helper for devices/browsers -->
+          <div class="mt-2 flex flex-wrap gap-1.5 items-center text-xs">
+            <span class="font-bold text-slate-500 dark:text-slate-400">Quick Calendar:</span>
+            <select id="cal-month" onchange="syncCustomCalendar()" aria-label="Month"
+              class="shiny-blue-box px-2 py-1 rounded-lg bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 font-bold">
+              <option value="01">Jan</option><option value="02">Feb</option><option value="03">Mar</option>
+              <option value="04">Apr</option><option value="05">May</option><option value="06">Jun</option>
+              <option value="07">Jul</option><option value="08">Aug</option><option value="09">Sep</option>
+              <option value="10">Oct</option><option value="11">Nov</option><option value="12">Dec</option>
+            </select>
+            <select id="cal-day" onchange="syncCustomCalendar()" aria-label="Day"
+              class="shiny-blue-box px-2 py-1 rounded-lg bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 font-bold"></select>
+            <select id="cal-year" onchange="syncCustomCalendar()" aria-label="Year"
+              class="shiny-blue-box px-2 py-1 rounded-lg bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 font-bold"></select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Image1 (Shown ONLY in the Introduction) -->
+      <div class="rounded-2xl overflow-hidden border-2 border-emerald-200 dark:border-slate-600 bg-slate-100 dark:bg-slate-900 p-2 mb-6">
+        <img id="intro-image1" src="Image1.jpg" alt="Landforms Introduction Banner"
+          class="media-fit rounded-xl"
+          onerror="handleImageFallback(this, 'Image1', 'Welcome to Landforms! Mountains, Rivers, Valleys, Islands, Deserts & Beaches')" />
+      </div>
+
+      <!-- Navigation Footer -->
+      <div class="flex justify-end pt-2">
+        <button type="button" onclick="goToSection(1)"
+          class="px-6 py-3.5 rounded-2xl font-extrabold text-base bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white shadow-lg transition flex items-center gap-2">
+          <span>Start Activity 1</span>
+          <span>➡️</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 1: ACTIVITY 1 (WATCH VIDEO1 & WRITE 3 SENTENCES)  -->
+    <!-- ========================================================= -->
+    <section id="section-1" class="worksheet-section hidden bg-white dark:bg-slate-800 rounded-3xl shadow-lg border border-sky-100 dark:border-slate-700 p-5 sm:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <span class="px-3.5 py-1 rounded-full text-xs font-extrabold uppercase bg-sky-100 text-sky-800 dark:bg-sky-900/60 dark:text-sky-300">
+          Activity 1 • Watch & Write
+        </span>
+        <span id="status-badge-1" class="text-xs font-extrabold px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">
+          Not Checked Yet
+        </span>
+      </div>
+
+      <h2 class="font-display text-2xl font-extrabold text-slate-900 dark:text-white mb-2">
+        🎬 Watch the video. Tell Mr. Rocha about the video. Write 3 sentences.
+      </h2>
+      <p class="text-slate-600 dark:text-slate-300 mb-4 font-semibold">
+        Watch <strong>Video1</strong> carefully. Then write 3 complete sentences starting with a capital letter and ending with a period (<strong>.</strong>).
+      </p>
+
+      <!-- Video1 Container: Uses all available width and fits completely -->
+      <div class="w-full rounded-2xl overflow-hidden border-2 border-sky-200 dark:border-slate-600 bg-black mb-5">
+        <video id="video1-player" controls playsinline preload="metadata" class="w-full max-h-[540px] object-contain block mx-auto">
+          <source src="Video1.mp4" type="video/mp4" />
+          <source src="Video1.webm" type="video/webm" />
+          Your browser does not support the video tag.
+        </video>
+        <div id="video1-fallback" class="hidden p-6 text-center bg-slate-800 text-white">
+          <p class="font-extrabold text-lg text-amber-300 mb-1">🎥 Video1.mp4 Ready</p>
+          <p class="text-sm text-slate-300">Place <code>Video1.mp4</code> in the same folder as this HTML file to play the classroom video. You can still write 3 sentences about landforms below!</p>
+        </div>
+      </div>
+
+      <!-- Sample Sentence Box -->
+      <div class="mb-5 p-4 rounded-2xl bg-amber-50 dark:bg-amber-900/30 border-2 border-amber-300 dark:border-amber-700">
+        <p class="text-sm font-extrabold text-amber-900 dark:text-amber-200 flex items-center gap-2">
+          <span>💡 Sample Sentence:</span>
+          <span class="font-normal italic">"In the video, I can see a very high mountain and a long river."</span>
+        </p>
+      </div>
+
+      <!-- 3 Sentence Inputs -->
+      <div class="space-y-4 mb-6" id="act1-inputs">
+        <div>
+          <label for="act1-s1" class="block text-sm font-extrabold mb-1 text-slate-700 dark:text-slate-200">Sentence 1:</label>
+          <input type="text" id="act1-s1" placeholder="Write your first sentence here..."
+            class="shiny-blue-box w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-900 text-slate-900 dark:text-white font-semibold" />
+        </div>
+        <div>
+          <label for="act1-s2" class="block text-sm font-extrabold mb-1 text-slate-700 dark:text-slate-200">Sentence 2:</label>
+          <input type="text" id="act1-s2" placeholder="Write your second sentence here..."
+            class="shiny-blue-box w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-900 text-slate-900 dark:text-white font-semibold" />
+        </div>
+        <div>
+          <label for="act1-s3" class="block text-sm font-extrabold mb-1 text-slate-700 dark:text-slate-200">Sentence 3:</label>
+          <input type="text" id="act1-s3" placeholder="Write your third sentence here..."
+            class="shiny-blue-box w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-900 text-slate-900 dark:text-white font-semibold" />
+        </div>
+      </div>
+
+      <!-- Feedback Box -->
+      <div id="feedback-1" class="hidden mb-6 p-4 rounded-2xl font-bold text-sm"></div>
+
+      <!-- Check & Navigation Buttons -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-200 dark:border-slate-700">
+        <button type="button" onclick="goToSection(0)"
+          class="px-5 py-3 rounded-2xl font-extrabold text-sm bg-slate-200 hover:bg-slate-300 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-800 dark:text-white transition">
+          ⬅️ Previous
+        </button>
+
+        <button type="button" id="check-btn-1" onclick="checkActivity1()"
+          class="px-6 py-3 rounded-2xl font-extrabold text-sm bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white shadow-md transition">
+          ✅ Check Answers
+        </button>
+
+        <button type="button" onclick="goToSection(2)"
+          class="px-5 py-3 rounded-2xl font-extrabold text-sm bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white shadow-md transition">
+          Next ➡️
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 2: ACTIVITY 2 (READ STORY & IMAGE2 - 3 SENTENCES) -->
+    <!-- ========================================================= -->
+    <section id="section-2" class="worksheet-section hidden bg-white dark:bg-slate-800 rounded-3xl shadow-lg border border-sky-100 dark:border-slate-700 p-5 sm:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <span class="px-3.5 py-1 rounded-full text-xs font-extrabold uppercase bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300">
+          Activity 2 • Read & Describe
+        </span>
+        <span id="status-badge-2" class="text-xs font-extrabold px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">
+          Not Checked Yet
+        </span>
+      </div>
+
+      <h2 class="font-display text-2xl font-extrabold text-slate-900 dark:text-white mb-2">
+        📖 Read the story. Tell Mr. Rocha what it is about. Write three sentences about the image.
+      </h2>
+
+      <!-- Short Kid-Friendly Story Box -->
+      <div class="p-4 sm:p-5 rounded-2xl bg-emerald-50/80 dark:bg-slate-900/70 border-2 border-emerald-200 dark:border-emerald-800 mb-5">
+        <h3 class="font-display font-extrabold text-lg text-emerald-800 dark:text-emerald-300 mb-1.5">
+          🌍 Story: Leo and Mia’s Trip Around Earth
+        </h3>
+        <p class="text-slate-700 dark:text-slate-200 leading-relaxed font-semibold text-base">
+          Leo and Mia love exploring nature with Mr. Rocha’s class. First, they look up at a tall snowy mountain and a green valley below. Next, they follow a blue river all the way to a sunny beach with soft sand. Finally, they see a small island in the sea and a dry desert far away. Every landform on Earth is special!
+        </p>
+      </div>
+
+      <!-- Image2: Full available width, fits completely and correctly -->
+      <div class="w-full rounded-2xl overflow-hidden border-2 border-sky-200 dark:border-slate-600 bg-slate-100 dark:bg-slate-900 p-2 mb-5">
+        <img src="Image2.jpg" alt="Landforms Story Illustration" class="media-fit rounded-xl"
+          onerror="handleImageFallback(this, 'Image2', 'Landforms Scene: Tall Mountain, Green Valley, Winding River & Sunny Beach')" />
+      </div>
+
+      <!-- Sample Sentence Box -->
+      <div class="mb-5 p-4 rounded-2xl bg-amber-50 dark:bg-amber-900/30 border-2 border-amber-300 dark:border-amber-700">
+        <p class="text-sm font-extrabold text-amber-900 dark:text-amber-200 flex items-center gap-2">
+          <span>💡 Sample Sentence:</span>
+          <span class="font-normal italic">"The story is about Leo and Mia visiting mountains, rivers, and beaches."</span>
+        </p>
+      </div>
+
+      <!-- 3 Sentence Inputs -->
+      <div class="space-y-4 mb-6">
+        <div>
+          <label for="act2-s1" class="block text-sm font-extrabold mb-1 text-slate-700 dark:text-slate-200">Sentence 1 (What is the story about?):</label>
+          <input type="text" id="act2-s1" placeholder="Write sentence 1 here..."
+            class="shiny-blue-box w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-900 text-slate-900 dark:text-white font-semibold" />
+        </div>
+        <div>
+          <label for="act2-s2" class="block text-sm font-extrabold mb-1 text-slate-700 dark:text-slate-200">Sentence 2 (Describe the image):</label>
+          <input type="text" id="act2-s2" placeholder="Write sentence 2 here..."
+            class="shiny-blue-box w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-900 text-slate-900 dark:text-white font-semibold" />
+        </div>
+        <div>
+          <label for="act2-s3" class="block text-sm font-extrabold mb-1 text-slate-700 dark:text-slate-200">Sentence 3 (Describe another detail in the image):</label>
+          <input type="text" id="act2-s3" placeholder="Write sentence 3 here..."
+            class="shiny-blue-box w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-900 text-slate-900 dark:text-white font-semibold" />
+        </div>
+      </div>
+
+      <div id="feedback-2" class="hidden mb-6 p-4 rounded-2xl font-bold text-sm"></div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-200 dark:border-slate-700">
+        <button type="button" onclick="goToSection(1)"
+          class="px-5 py-3 rounded-2xl font-extrabold text-sm bg-slate-200 hover:bg-slate-300 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-800 dark:text-white transition">
+          ⬅️ Previous
+        </button>
+        <button type="button" id="check-btn-2" onclick="checkActivity2()"
+          class="px-6 py-3 rounded-2xl font-extrabold text-sm bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white shadow-md transition">
+          ✅ Check Answers
+        </button>
+        <button type="button" onclick="goToSection(3)"
+          class="px-5 py-3 rounded-2xl font-extrabold text-sm bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white shadow-md transition">
+          Next ➡️
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 3: ACTIVITY 3 (16-LINE A1 CONVERSATION DROPDOWNS)  -->
+    <!-- ========================================================= -->
+    <section id="section-3" class="worksheet-section hidden bg-white dark:bg-slate-800 rounded-3xl shadow-lg border border-sky-100 dark:border-slate-700 p-5 sm:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <span class="px-3.5 py-1 rounded-full text-xs font-extrabold uppercase bg-indigo-100 text-indigo-800 dark:bg-indigo-900/60 dark:text-indigo-300">
+          Activity 3 • A1 Dialogue (16 Lines)
+        </span>
+        <span id="status-badge-3" class="text-xs font-extrabold px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">
+          Not Checked Yet
+        </span>
+      </div>
+
+      <h2 class="font-display text-2xl font-extrabold text-slate-900 dark:text-white mb-2">
+        💬 Complete the Conversation About Mr. Rocha’s Class
+      </h2>
+      <p class="text-slate-600 dark:text-slate-300 mb-4 font-semibold">
+        Student A and Student B are talking about the landforms they learned in Mr. Rocha’s class. Choose the only matching answer for <strong>Student B</strong> in each dropdown. Used answers will be crossed out!
+      </p>
+
+      <!-- Image4 -->
+      <div class="w-full rounded-2xl overflow-hidden border-2 border-indigo-200 dark:border-slate-600 bg-slate-100 dark:bg-slate-900 p-2 mb-6">
+        <img src="Image4.jpg" alt="Students Talking About Landforms" class="media-fit rounded-xl"
+          onerror="handleImageFallback(this, 'Image4', 'Two Classmates Talking About Landforms from Mr. Rocha’s Class')" />
+      </div>
+
+      <!-- 16-Line Conversation Container -->
+      <div id="dialogue-container" class="space-y-4 mb-6"></div>
+
+      <div id="feedback-3" class="hidden mb-6 p-4 rounded-2xl font-bold text-sm"></div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-200 dark:border-slate-700">
+        <button type="button" onclick="goToSection(2)"
+          class="px-5 py-3 rounded-2xl font-extrabold text-sm bg-slate-200 hover:bg-slate-300 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-800 dark:text-white transition">
+          ⬅️ Previous
+        </button>
+        <button type="button" id="check-btn-3" onclick="checkActivity3()"
+          class="px-6 py-3 rounded-2xl font-extrabold text-sm bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white shadow-md transition">
+          ✅ Check Answers
+        </button>
+        <button type="button" onclick="goToSection(4)"
+          class="px-5 py-3 rounded-2xl font-extrabold text-sm bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white shadow-md transition">
+          Next ➡️
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 4: ACTIVITY 4 (LISTEN AND WRITE - AUDIO 1 TO 8)   -->
+    <!-- ========================================================= -->
+    <section id="section-4" class="worksheet-section hidden bg-white dark:bg-slate-800 rounded-3xl shadow-lg border border-sky-100 dark:border-slate-700 p-5 sm:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <span class="px-3.5 py-1 rounded-full text-xs font-extrabold uppercase bg-purple-100 text-purple-800 dark:bg-purple-900/60 dark:text-purple-300">
+          Activity 4 • Listen and Write
+        </span>
+        <span id="status-badge-4" class="text-xs font-extrabold px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">
+          Not Checked Yet
+        </span>
+      </div>
+
+      <h2 class="font-display text-2xl font-extrabold text-slate-900 dark:text-white mb-2">
+        🎧 Listen and Write
+      </h2>
+      <p class="text-slate-600 dark:text-slate-300 mb-5 font-semibold">
+        Listen to each audio recording (<strong>Audio1</strong> to <strong>Audio8</strong>) and write the exact sentence you hear on the line.
+      </p>
+
+      <div id="dictation-list" class="space-y-5 mb-6"></div>
+
+      <div id="feedback-4" class="hidden mb-6 p-4 rounded-2xl font-bold text-sm"></div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-200 dark:border-slate-700">
+        <button type="button" onclick="goToSection(3)"
+          class="px-5 py-3 rounded-2xl font-extrabold text-sm bg-slate-200 hover:bg-slate-300 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-800 dark:text-white transition">
+          ⬅️ Previous
+        </button>
+        <button type="button" id="check-btn-4" onclick="checkActivity4()"
+          class="px-6 py-3 rounded-2xl font-extrabold text-sm bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white shadow-md transition">
+          ✅ Check Answers
+        </button>
+        <button type="button" onclick="goToSection(5)"
+          class="px-5 py-3 rounded-2xl font-extrabold text-sm bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white shadow-md transition">
+          Next ➡️
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 5: ACTIVITY 6 (24-SQUARE PUZZLE - IMAGE3)         -->
+    <!-- ========================================================= -->
+    <section id="section-5" class="worksheet-section hidden bg-white dark:bg-slate-800 rounded-3xl shadow-lg border border-sky-100 dark:border-slate-700 p-5 sm:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <span class="px-3.5 py-1 rounded-full text-xs font-extrabold uppercase bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-300">
+          Activity 6 • Landforms Puzzle (24 Squares)
+        </span>
+        <span id="status-badge-6" class="text-xs font-extrabold px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">
+          Not Checked Yet
+        </span>
+      </div>
+
+      <h2 class="font-display text-2xl font-extrabold text-slate-900 dark:text-white mb-2">
+        🧩 Solve the 24-Square Landforms Puzzle!
+      </h2>
+      <p class="text-slate-600 dark:text-slate-300 mb-4 font-semibold">
+        Drag and drop (or tap two squares on mobile/tablet) to swap pieces until the picture matches the <strong>Target Image</strong>!
+      </p>
+
+      <!-- Timer & Do Again Controls -->
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-sky-50 dark:bg-slate-900/80 p-3.5 rounded-2xl border border-sky-200 dark:border-slate-700 mb-5">
+        <div class="flex items-center gap-3">
+          <div class="px-4 py-2 rounded-xl bg-white dark:bg-slate-800 border-2 border-sky-400 font-extrabold text-sky-700 dark:text-sky-300 flex items-center gap-2 shadow-sm">
+            <span>⏱️ Timer:</span>
+            <span id="puzzle-timer" class="font-mono text-lg">00:00</span>
+          </div>
+          <span id="puzzle-placed-count" class="text-sm font-extrabold text-emerald-700 dark:text-emerald-400">
+            0 / 24 in right spot
+          </span>
+        </div>
+
+        <button type="button" id="puzzle-reset-btn" onclick="resetPuzzle()"
+          class="px-4 py-2.5 rounded-xl font-extrabold text-sm bg-amber-500 hover:bg-amber-600 text-white shadow transition flex items-center gap-1.5">
+          <span>🔄</span>
+          <span>Do Again</span>
+        </button>
+      </div>
+
+      <!-- Puzzle Board + Target Image Layout -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start mb-6">
+        <!-- Main 24-Square Interactive Canvas Board -->
+        <div class="lg:col-span-2">
+          <p class="text-sm font-extrabold text-slate-700 dark:text-slate-200 mb-2">🎮 Interactive Puzzle Canvas (Drag & Drop Pieces):</p>
+          <div id="puzzle-board-wrapper" class="shiny-blue-box rounded-2xl p-2 bg-slate-200 dark:bg-slate-900">
+            <div id="puzzle-grid" class="puzzle-grid w-full aspect-[3/2] rounded-xl overflow-hidden bg-slate-300 dark:bg-slate-800"></div>
+          </div>
+        </div>
+
+        <!-- Target Reference Image3 -->
+        <div>
+          <p class="text-sm font-extrabold text-slate-700 dark:text-slate-200 mb-2">🎯 Target Image (Image3):</p>
+          <div class="rounded-2xl p-2 bg-slate-100 dark:bg-slate-900 border-2 border-emerald-400 shadow-sm">
+            <img id="puzzle-target-img" alt="Target Landforms Image3" class="w-full h-auto rounded-xl object-contain block" />
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-2 font-semibold">
+            Tip: Compare each square with the Target Image above. Green borders mean a piece is in the exact spot!
+          </p>
+        </div>
+      </div>
+
+      <div id="feedback-6" class="hidden mb-6 p-4 rounded-2xl font-bold text-sm"></div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-200 dark:border-slate-700">
+        <button type="button" onclick="goToSection(4)"
+          class="px-5 py-3 rounded-2xl font-extrabold text-sm bg-slate-200 hover:bg-slate-300 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-800 dark:text-white transition">
+          ⬅️ Previous
+        </button>
+        <button type="button" id="check-btn-6" onclick="checkActivity6()"
+          class="px-6 py-3 rounded-2xl font-extrabold text-sm bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white shadow-md transition">
+          ✅ Check Answers
+        </button>
+        <button type="button" onclick="goToSection(6)"
+          class="px-5 py-3 rounded-2xl font-extrabold text-sm bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white shadow-md transition">
+          Next ➡️
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 6: ACTIVITY 7 (LISTEN, READ & MULTIPLE CHOICE)    -->
+    <!-- ========================================================= -->
+    <section id="section-6" class="worksheet-section hidden bg-white dark:bg-slate-800 rounded-3xl shadow-lg border border-sky-100 dark:border-slate-700 p-5 sm:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <span class="px-3.5 py-1 rounded-full text-xs font-extrabold uppercase bg-rose-100 text-rose-800 dark:bg-rose-900/60 dark:text-rose-300">
+          Activity 7 • Listen, Read & Quiz
+        </span>
+        <span id="status-badge-7" class="text-xs font-extrabold px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">
+          Not Checked Yet
+        </span>
+      </div>
+
+      <h2 class="font-display text-2xl font-extrabold text-slate-900 dark:text-white mb-2">
+        📚 Listen and Read. Select the Correct Answer.
+      </h2>
+
+      <!-- Audio9 Player -->
+      <div class="p-4 rounded-2xl bg-rose-50/80 dark:bg-slate-900/70 border border-rose-200 dark:border-slate-700 mb-5 flex flex-wrap items-center gap-3">
+        <span class="font-extrabold text-sm text-rose-800 dark:text-rose-300">🔊 Audio9:</span>
+        <audio id="audio9-player" controls class="flex-1 min-w-[210px] h-10">
+          <source src="Audio9.mp3" type="audio/mpeg" />
+          <source src="Audio9.wav" type="audio/wav" />
+        </audio>
+        <button type="button" onclick="speakPassage()"
+          class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-rose-600 hover:bg-rose-700 text-white shadow transition">
+          🗣️ Read Passage Aloud
+        </button>
+      </div>
+
+      <!-- Image5 -->
+      <div class="w-full rounded-2xl overflow-hidden border-2 border-rose-200 dark:border-slate-600 bg-slate-100 dark:bg-slate-900 p-2 mb-5">
+        <img src="Image5.jpg" alt="Earth Landforms Overview" class="media-fit rounded-xl"
+          onerror="handleImageFallback(this, 'Image5', 'Natural Landforms of Earth: Mountains, Hills, Rivers, Lakes, Valleys, Deserts, Islands & Beaches')" />
+      </div>
+
+      <!-- Exact Reading Passage -->
+      <article class="p-5 sm:p-6 rounded-2xl bg-amber-50/80 dark:bg-slate-900/90 border-2 border-amber-200 dark:border-amber-800/70 mb-6">
+        <h3 class="font-display text-xl font-extrabold text-amber-900 dark:text-amber-300 mb-2">Landforms</h3>
+        <p class="text-slate-800 dark:text-slate-100 text-base sm:text-lg leading-relaxed font-semibold">
+          Landforms are natural parts of the Earth. Some landforms are big, and some are small. A mountain is very high. A hill is smaller than a mountain. A river has moving water. A lake has still water. A valley is low land between mountains or hills. A desert is very dry and has little rain. An island is land with water all around it. A beach has sand near the ocean or sea. People can visit many different landforms. Each landform is special. We can see landforms in many places around the world. They help make our Earth beautiful and interesting.
+        </p>
+      </article>
+
+      <!-- Multiple Choice Questions -->
+      <div id="mcq-container" class="space-y-5 mb-6"></div>
+
+      <div id="feedback-7" class="hidden mb-6 p-4 rounded-2xl font-bold text-sm"></div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-200 dark:border-slate-700">
+        <button type="button" onclick="goToSection(5)"
+          class="px-5 py-3 rounded-2xl font-extrabold text-sm bg-slate-200 hover:bg-slate-300 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-800 dark:text-white transition">
+          ⬅️ Previous
+        </button>
+        <button type="button" id="check-btn-7" onclick="checkActivity7()"
+          class="px-6 py-3 rounded-2xl font-extrabold text-sm bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white shadow-md transition">
+          ✅ Check Answers
+        </button>
+        <button type="button" onclick="goToSection(7)"
+          class="px-5 py-3 rounded-2xl font-extrabold text-sm bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white shadow-md transition">
+          Next ➡️
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 7: ACTIVITY 8 (10 A1 SENTENCE UNSCRAMBLE + AUDIO) -->
+    <!-- ========================================================= -->
+    <section id="section-7" class="worksheet-section hidden bg-white dark:bg-slate-800 rounded-3xl shadow-lg border border-sky-100 dark:border-slate-700 p-5 sm:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <span class="px-3.5 py-1 rounded-full text-xs font-extrabold uppercase bg-teal-100 text-teal-800 dark:bg-teal-900/60 dark:text-teal-300">
+          Activity 8 • Sentence Builder (10 Sentences)
+        </span>
+        <span id="status-badge-8" class="text-xs font-extrabold px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">
+          Not Checked Yet
+        </span>
+      </div>
+
+      <h2 class="font-display text-2xl font-extrabold text-slate-900 dark:text-white mb-2">
+        🔤 Put the Words in Order to Make Sentences!
+      </h2>
+      <p class="text-slate-600 dark:text-slate-300 mb-5 font-semibold">
+        Drag and drop (or tap) the scrambled words into the blue sentence box to make a complete A1 sentence about landforms. Click <strong>🔊 Listen</strong> to hear each sentence read aloud!
+      </p>
+
+      <div id="unscramble-container" class="space-y-5 mb-6"></div>
+
+      <div id="feedback-8" class="hidden mb-6 p-4 rounded-2xl font-bold text-sm"></div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-200 dark:border-slate-700">
+        <button type="button" onclick="goToSection(6)"
+          class="px-5 py-3 rounded-2xl font-extrabold text-sm bg-slate-200 hover:bg-slate-300 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-800 dark:text-white transition">
+          ⬅️ Previous
+        </button>
+        <button type="button" id="check-btn-8" onclick="checkActivity8()"
+          class="px-6 py-3 rounded-2xl font-extrabold text-sm bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white shadow-md transition">
+          ✅ Check Answers
+        </button>
+        <button type="button" onclick="submitWorksheet()"
+          class="px-6 py-3 rounded-2xl font-extrabold text-sm bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white shadow-lg transition">
+          🏆 Submit & View Results
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 8: RESULTS DASHBOARD, CHARTS & 8 RECOMMENDATIONS  -->
+    <!-- ========================================================= -->
+    <section id="section-results" class="worksheet-section hidden bg-white dark:bg-slate-800 rounded-3xl shadow-xl border-2 border-sky-300 dark:border-slate-600 p-5 sm:p-8">
+      <!-- Top Results Header -->
+      <div class="flex flex-wrap items-start justify-between gap-4 pb-5 border-b-2 border-slate-200 dark:border-slate-700">
+        <div>
+          <span class="px-3.5 py-1 rounded-full text-xs font-extrabold uppercase bg-gradient-to-r from-amber-400 to-orange-500 text-white shadow-sm">
+            Official Class Report
+          </span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-2">
+            Mr. Rocha’s English Class: Landforms — Results
+          </h2>
+          <div class="mt-2 flex flex-wrap gap-4 text-sm font-extrabold text-slate-700 dark:text-slate-200">
+            <span>🧑‍🎓 Student: <span id="res-student-name" class="text-sky-600 dark:text-sky-400">Explorer</span></span>
+            <span>📅 Date: <span id="res-student-date" class="text-emerald-600 dark:text-emerald-400">Today</span></span>
+          </div>
+        </div>
+
+        <div class="no-print flex flex-wrap gap-2">
+          <button type="button" onclick="printResults()"
+            class="px-5 py-3 rounded-2xl font-extrabold text-sm bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white shadow-md transition flex items-center gap-2">
+            <span>🖨️</span>
+            <span>Print Results</span>
+          </button>
+          <button type="button" onclick="goToSection(0)"
+            class="px-4 py-3 rounded-2xl font-extrabold text-sm bg-slate-200 hover:bg-slate-300 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-800 dark:text-white transition">
+            ⬅️ Back to Worksheet
+          </button>
+        </div>
+      </div>
+
+      <!-- Overall Score Banner -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-6">
+        <div class="p-5 rounded-2xl bg-gradient-to-br from-sky-500 to-blue-600 text-white shadow-md flex flex-col justify-center items-center text-center">
+          <span class="text-xs font-extrabold uppercase tracking-wider opacity-90">Overall Score</span>
+          <span id="res-overall-percent" class="font-display text-5xl font-black my-1">0%</span>
+          <span id="res-overall-points" class="text-sm font-bold opacity-95">0 / 100 Points</span>
+        </div>
+
+        <div class="md:col-span-2 p-5 rounded-2xl bg-gradient-to-r from-emerald-50 to-teal-50 dark:from-slate-900 dark:to-slate-900/90 border-2 border-emerald-300 dark:border-emerald-700 flex flex-col justify-center">
+          <h3 class="font-display text-lg font-extrabold text-emerald-800 dark:text-emerald-300 mb-1">
+            🌟 Mr. Rocha’s Feedback:
+          </h3>
+          <p id="res-teacher-feedback" class="text-slate-700 dark:text-slate-200 font-bold text-base leading-relaxed"></p>
+        </div>
+      </div>
+
+      <!-- Colorful Graphs & Charts Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+        <!-- Colorful Bar Chart -->
+        <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900/80 border-2 border-sky-200 dark:border-slate-700">
+          <h3 class="font-display text-lg font-extrabold text-slate-800 dark:text-white mb-3">
+            📊 Activity Scores Bar Graph (%)
+          </h3>
+          <div id="results-bar-chart" class="w-full"></div>
+        </div>
+
+        <!-- Colorful Donut Chart + Skill Mastery Bars -->
+        <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900/80 border-2 border-purple-200 dark:border-slate-700 flex flex-col justify-between">
+          <div>
+            <h3 class="font-display text-lg font-extrabold text-slate-800 dark:text-white mb-3">
+              🍩 Overall Performance & Skill Breakdown
+            </h3>
+            <div id="results-donut-chart" class="w-full mb-4"></div>
+          </div>
+          <div id="results-skill-bars" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+      <!-- Activity-by-Activity Breakdown Table -->
+      <div class="mb-8">
+        <h3 class="font-display text-xl font-extrabold text-slate-900 dark:text-white mb-3">
+          📋 Detailed Activity Results
+        </h3>
+        <div class="overflow-x-auto rounded-2xl border-2 border-slate-200 dark:border-slate-700">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-sky-100 dark:bg-slate-700 text-slate-800 dark:text-white text-xs sm:text-sm uppercase">
+                <th class="p-3.5 font-extrabold">Activity</th>
+                <th class="p-3.5 font-extrabold">Skill Focus</th>
+                <th class="p-3.5 font-extrabold">Status</th>
+                <th class="p-3.5 font-extrabold">Score</th>
+                <th class="p-3.5 font-extrabold">Notes</th>
+              </tr>
+            </thead>
+            <tbody id="results-table-body" class="divide-y divide-slate-200 dark:divide-slate-700 text-sm font-bold"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 8 Specific Personalized Recommendations -->
+      <div class="p-5 sm:p-6 rounded-3xl bg-gradient-to-br from-amber-50 via-orange-50 to-rose-50 dark:from-slate-900 dark:via-slate-900 dark:to-slate-800 border-2 border-amber-300 dark:border-amber-700">
+        <h3 class="font-display text-xl font-extrabold text-amber-900 dark:text-amber-300 mb-1">
+          🎯 8 Personalized Study Recommendations for You
+        </h3>
+        <p class="text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 mb-4">
+          Based on your answers and activity results in Mr. Rocha’s English Class:
+        </p>
+        <ol id="recommendations-list" class="grid grid-cols-1 md:grid-cols-2 gap-3 list-decimal list-inside"></ol>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /* =====================================================================
+       STATE & DATA DEFINITIONS
+    ===================================================================== */
+    const SECTIONS = [
+      { id: 0, label: 'Intro', title: 'Introduction & Student Info' },
+      { id: 1, label: 'Act 1', title: 'Activity 1: Watch & Write' },
+      { id: 2, label: 'Act 2', title: 'Activity 2: Story & Image' },
+      { id: 3, label: 'Act 3', title: 'Activity 3: A1 Dialogue' },
+      { id: 4, label: 'Act 4', title: 'Activity 4: Listen & Write' },
+      { id: 5, label: 'Act 6', title: 'Activity 6: 24-Piece Puzzle' },
+      { id: 6, label: 'Act 7', title: 'Activity 7: Reading Quiz' },
+      { id: 7, label: 'Act 8', title: 'Activity 8: Sentence Order' },
+      { id: 8, label: 'Results', title: 'Results & Report' }
+    ];
+
+    let currentSection = 0;
+
+    // Activity evaluation states
+    const activityState = {
+      1: { checked: false, score: 0, max: 3, details: 'Not completed yet' },
+      2: { checked: false, score: 0, max: 3, details: 'Not completed yet' },
+      3: { checked: false, score: 0, max: 8, details: 'Not completed yet' },
+      4: { checked: false, score: 0, max: 8, details: 'Not completed yet' },
+      6: { checked: false, score: 0, max: 24, details: 'Not completed yet' },
+      7: { checked: false, score: 0, max: 4, details: 'Not completed yet' },
+      8: { checked: false, score: 0, max: 10, details: 'Not completed yet' }
+    };
+
+    const LANDFORM_KEYWORDS = [
+      'mountain', 'mountains', 'hill', 'hills', 'river', 'rivers', 'lake', 'lakes',
+      'valley', 'valleys', 'desert', 'deserts', 'island', 'islands', 'beach', 'beaches',
+      'landform', 'landforms', 'earth', 'water', 'sand', 'sea', 'ocean', 'high', 'dry'
+    ];
+
+    // Activity 3: 16-line A1 Dialogue (8 pairs)
+    const DIALOGUE_PAIRS = [
+      {
+        id: 'd1',
+        a: '1. Hi Leo! What did we learn about in Mr. Rocha’s English class today?',
+        b: '2. Hi Mia! We learned about natural landforms on Earth.'
+      },
+      {
+        id: 'd2',
+        a: '3. Yes! Which landform is very high and sometimes has snow on top?',
+        b: '4. That is a mountain! A hill is smaller than a mountain.'
+      },
+      {
+        id: 'd3',
+        a: '5. Good job! And what do we call the low land between two mountains?',
+        b: '6. Mr. Rocha said low land between mountains is a valley.'
+      },
+      {
+        id: 'd4',
+        a: '7. Right! Which landform has moving water that flows to the sea?',
+        b: '8. A river has moving water, while a lake has still water.'
+      },
+      {
+        id: 'd5',
+        a: '9. What about the place with yellow sand right next to the ocean?',
+        b: '10. That is a beach! People love to swim and play on the sand.'
+      },
+      {
+        id: 'd6',
+        a: '11. And what is a piece of land with water all around it?',
+        b: '12. An island has water all around it. You need a boat to go there!'
+      },
+      {
+        id: 'd7',
+        a: '13. Which landform is very dry and gets almost no rain?',
+        b: '14. A desert is very dry and hot during the day.'
+      },
+      {
+        id: 'd8',
+        a: '15. Which landform from Mr. Rocha’s class do you want to visit most?',
+        b: '16. I want to visit a sunny island beach with my family!'
+      }
+    ];
+
+    // Shuffled options for Activity 3 dropdowns
+    let shuffledDialogueOptions = [];
+
+    // Activity 4: Exact Answer Key (Audio1 - Audio8)
+    const DICTATION_ITEMS = [
+      { num: 1, audio: 'Audio1', answer: 'A mountain is very high.' },
+      { num: 2, audio: 'Audio2', answer: 'A hill is smaller than a mountain.' },
+      { num: 3, audio: 'Audio3', answer: 'A river has moving water.' },
+      { num: 4, audio: 'Audio4', answer: 'A valley is between hills or mountains.' },
+      { num: 5, audio: 'Audio5', answer: 'A lake has water and fish.' },
+      { num: 6, audio: 'Audio6', answer: 'A desert is very dry.' },
+      { num: 7, audio: 'Audio7', answer: 'An island has water all around it.' },
+      { num: 8, audio: 'Audio8', answer: 'A beach has sand near the sea.' }
+    ];
+
+    // Activity 7: Exact Multiple-Choice Questions & Key
+    const MCQ_ITEMS = [
+      {
+        qNum: 1,
+        question: '1. Which landform is very high?',
+        options: [
+          { key: 'A', text: 'A. River' },
+          { key: 'B', text: 'B. Mountain' },
+          { key: 'C', text: 'C. Beach' }
+        ],
+        correct: 'B'
+      },
+      {
+        qNum: 2,
+        question: '2. What has moving water?',
+        options: [
+          { key: 'A', text: 'A. River' },
+          { key: 'B', text: 'B. Desert' },
+          { key: 'C', text: 'C. Valley' }
+        ],
+        correct: 'A'
+      },
+      {
+        qNum: 3,
+        question: '3. Which landform has water all around it?',
+        options: [
+          { key: 'A', text: 'A. Hill' },
+          { key: 'B', text: 'B. Lake' },
+          { key: 'C', text: 'C. Island' }
+        ],
+        correct: 'C'
+      },
+      {
+        qNum: 4,
+        question: '4. What is a valley?',
+        options: [
+          { key: 'A', text: 'A. A landform with sand near the sea' },
+          { key: 'B', text: 'B. Low land between mountains or hills' },
+          { key: 'C', text: 'C. Very high land' }
+        ],
+        correct: 'B'
+      }
+    ];
+
+    // Activity 8: 10 CEFR A1 Sentences about Landforms
+    const UNSCRAMBLE_SENTENCES = [
+      'A mountain is very big and tall.',
+      'The river flows into the blue sea.',
+      'An island has water on every side.',
+      'We can play on the sandy beach.',
+      'A desert is hot and very dry.',
+      'Green trees grow in the quiet valley.',
+      'Fish swim inside the calm blue lake.',
+      'A hill is low and easy to climb.',
+      'High mountains often have snow on top.',
+      'Our Earth has many beautiful landforms.'
+    ];
+
+    let unscrambleState = [];
+
+    // Puzzle state (Activity 6)
+    let puzzleImageSrc = '';
+    let puzzleTilesOrder = []; // length 24, stores original index 0..23 at each slot 0..23
+    let selectedTileSlot = null;
+    let puzzleSeconds = 0;
+    let puzzleTimerInterval = null;
+    let puzzleStarted = false;
+
+    /* =====================================================================
+       INITIALIZATION
+    ===================================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      initCalendarHelpers();
+      renderStepPills();
+      initVideoFallback();
+      initActivity3();
+      initActivity4();
+      initActivity6Puzzle();
+      initActivity7();
+      initActivity8();
+      updateProgressUI();
+    });
+
+    /* =====================================================================
+       THEME TOGGLE (DARK / LIGHT MODE)
+    ===================================================================== */
+    function toggleTheme() {
+      const html = document.documentElement;
+      const isDark = html.classList.toggle('dark');
+      document.getElementById('theme-icon').textContent = isDark ? '☀️' : '🌙';
+      document.getElementById('theme-text').textContent = isDark ? 'Light Mode' : 'Dark Mode';
+    }
+
+    /* =====================================================================
+       NAVIGATION & PROGRESS BAR (ALWAYS SCROLLS TO TOP)
+    ===================================================================== */
+    function goToSection(index) {
+      currentSection = index;
+      document.querySelectorAll('.worksheet-section').forEach((sec) => sec.classList.add('hidden'));
+
+      if (index === 8) {
+        document.getElementById('section-results').classList.remove('hidden');
+      } else {
+        const target = document.getElementById(`section-${index}`);
+        if (target) target.classList.remove('hidden');
+      }
+
+      updateProgressUI();
+      // Scroll smoothly and immediately to the top of the page
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+    }
+
+    function renderStepPills() {
+      const container = document.getElementById('step-pills');
+      container.innerHTML = SECTIONS.map((sec) => {
+        const isActive = sec.id === currentSection;
+        return `
+          <button type="button" onclick="goToSection(${sec.id})"
+            class="px-2.5 py-1 rounded-lg text-xs font-extrabold whitespace-nowrap transition ${
+              isActive
+                ? 'bg-sky-600 text-white shadow-sm'
+                : 'bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-sky-100 dark:hover:bg-slate-600'
+            }">
+            ${sec.label}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function updateProgressUI() {
+      renderStepPills();
+      const checkedCount = Object.values(activityState).filter((a) => a.checked).length;
+      const stepPct = Math.round(((currentSection + 1) / SECTIONS.length) * 100);
+      document.getElementById('header-step-label').textContent = SECTIONS[currentSection].title;
+      document.getElementById('progress-text').textContent = `Step ${currentSection + 1} of ${SECTIONS.length} • ${checkedCount} of 7 Activities Checked`;
+      document.getElementById('progress-percent').textContent = `${stepPct}%`;
+      document.getElementById('progress-bar-fill').style.width = `${stepPct}%`;
+    }
+
+    function showToast(msg, type = 'info') {
+      const banner = document.getElementById('toast-banner');
+      const text = document.getElementById('toast-message');
+      text.textContent = msg;
+      banner.className = 'no-print mb-4 p-3.5 rounded-2xl border-2 font-bold text-sm flex items-center justify-between shadow-md transition-all';
+      if (type === 'error') {
+        banner.classList.add('bg-red-50', 'border-red-400', 'text-red-800', 'dark:bg-red-950', 'dark:border-red-700', 'dark:text-red-200');
+      } else if (type === 'success') {
+        banner.classList.add('bg-emerald-50', 'border-emerald-400', 'text-emerald-800', 'dark:bg-emerald-950', 'dark:border-emerald-700', 'dark:text-emerald-200');
+      } else {
+        banner.classList.add('bg-sky-50', 'border-sky-400', 'text-sky-900', 'dark:bg-sky-950', 'dark:border-sky-700', 'dark:text-sky-200');
+      }
+      banner.classList.remove('hidden');
+    }
+
+    function hideToast() {
+      document.getElementById('toast-banner').classList.add('hidden');
+    }
+
+    /* =====================================================================
+       DROPDOWN CALENDAR HELPERS (INTRODUCTION)
+    ===================================================================== */
+    function initCalendarHelpers() {
+      const daySel = document.getElementById('cal-day');
+      const yearSel = document.getElementById('cal-year');
+      const monthSel = document.getElementById('cal-month');
+      const dateInput = document.getElementById('student-date');
+
+      for (let d = 1; d <= 31; d++) {
+        const val = String(d).padStart(2, '0');
+        daySel.innerHTML += `<option value="${val}">${d}</option>`;
+      }
+
+      const currentYear = new Date().getFullYear();
+      for (let y = currentYear - 2; y <= currentYear + 3; y++) {
+        yearSel.innerHTML += `<option value="${y}">${y}</option>`;
+      }
+
+      const today = new Date();
+      const yyyy = String(today.getFullYear());
+      const mm = String(today.getMonth() + 1).padStart(2, '0');
+      const dd = String(today.getDate()).padStart(2, '0');
+
+      dateInput.value = `${yyyy}-${mm}-${dd}`;
+      monthSel.value = mm;
+      daySel.value = dd;
+      yearSel.value = yyyy;
+
+      dateInput.addEventListener('change', () => {
+        if (dateInput.value) {
+          const [y, m, d] = dateInput.value.split('-');
+          yearSel.value = y;
+          monthSel.value = m;
+          daySel.value = d;
+        }
+      });
+    }
+
+    function syncCustomCalendar() {
+      const y = document.getElementById('cal-year').value;
+      const m = document.getElementById('cal-month').value;
+      const d = document.getElementById('cal-day').value;
+      document.getElementById('student-date').value = `${y}-${m}-${d}`;
+    }
+
+    /* =====================================================================
+       SMART MEDIA FALLBACKS (IMAGES, VIDEO, SPEECH SYNTHESIS)
+    ===================================================================== */
+    function handleImageFallback(imgEl, baseName, captionText) {
+      const attempt = parseInt(imgEl.dataset.attempt || '0', 10);
+      const extensions = ['.png', '.jpeg', '.webp'];
+      if (attempt < extensions.length) {
+        imgEl.dataset.attempt = String(attempt + 1);
+        imgEl.src = baseName + extensions[attempt];
+        return;
+      }
+      // Generate rich scenic SVG landform data URL so layout always looks complete and fits properly
+      imgEl.onerror = null;
+      imgEl.src = createLandformIllustrationDataURL(baseName, captionText);
+    }
+
+    function createLandformIllustrationDataURL(title, subtitle) {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" width="900" height="500">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#38bdf8"/>
+              <stop offset="100%" stop-color="#bae6fd"/>
+            </linearGradient>
+            <linearGradient id="sea" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#0284c7"/>
+              <stop offset="100%" stop-color="#06b6d4"/>
+            </linearGradient>
+          </defs>
+          <rect width="900" height="500" fill="url(#sky)"/>
+          <circle cx="770" cy="95" r="46" fill="#fde047"/>
+          <!-- Mountains -->
+          <polygon points="40,340 190,110 340,340" fill="#475569"/>
+          <polygon points="190,110 148,175 175,165 190,185 208,165 232,175" fill="#ffffff"/>
+          <polygon points="210,340 360,145 510,340" fill="#64748b"/>
+          <polygon points="360,145 322,195 348,188 360,205 376,188 398,195" fill="#f8fafc"/>
+          <!-- Green Hills & Valley -->
+          <path d="M0,330 Q220,250 450,335 T900,320 L900,500 L0,500 Z" fill="#22c55e"/>
+          <path d="M0,365 Q300,310 560,375 L560,500 L0,500 Z" fill="#16a34a"/>
+          <!-- Winding River -->
+          <path d="M350,335 C390,375 270,415 370,500 L445,500 C350,420 465,375 390,335 Z" fill="#0ea5e9"/>
+          <!-- Beach & Sea & Island -->
+          <path d="M520,360 Q710,340 900,365 L900,500 L520,500 Z" fill="#fde68a"/>
+          <path d="M600,385 Q750,370 900,390 L900,500 L600,500 Z" fill="url(#sea)"/>
+          <ellipse cx="775" cy="435" rx="68" ry="22" fill="#facc15"/>
+          <rect x="771" y="395" width="7" height="35" fill="#92400e"/>
+          <circle cx="774" cy="392" r="20" fill="#15803d"/>
+          <!-- Banner Overlay -->
+          <rect x="30" y="24" width="840" height="58" rx="14" fill="rgba(15,23,42,0.72)"/>
+          <text x="450" y="50" text-anchor="middle" fill="#ffffff" font-family="Verdana, sans-serif" font-size="18" font-weight="bold">${title} — Mr. Rocha’s Landforms</text>
+          <text x="450" y="71" text-anchor="middle" fill="#fde047" font-family="Verdana, sans-serif" font-size="13">${subtitle}</text>
+        </svg>
+      `;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    function initVideoFallback() {
+      const video = document.getElementById('video1-player');
+      const fallback = document.getElementById('video1-fallback');
+      video.addEventListener('error', () => {
+        video.classList.add('hidden');
+        fallback.classList.remove('hidden');
+      }, true);
+    }
+
+    function speakText(text) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'en-US';
+        utter.rate = 0.88;
+        window.speechSynthesis.speak(utter);
+      } else {
+        showToast('Read aloud: "' + text + '"', 'info');
+      }
+    }
+
+    /* =====================================================================
+       SENTENCE VALIDATION HELPER (ACTIVITIES 1 & 2)
+    ===================================================================== */
+    function evaluateStudentSentence(rawText) {
+      const text = rawText.trim();
+      if (!text) return { valid: false, reason: 'Empty sentence. Please write a complete sentence.' };
+      const words = text.split(/\s+/).filter(Boolean);
+      const startsCap = /^[A-Z]/.test(text);
+      const endsPunct = /[.!?]$/.test(text);
+      const hasKeyword = LANDFORM_KEYWORDS.some((kw) => text.toLowerCase().includes(kw));
+
+      if (words.length < 4) {
+        return { valid: false, reason: 'Too short. Write at least 4 words.' };
+      }
+      if (!startsCap) {
+        return { valid: false, reason: 'Remember to start with a capital letter (A-Z).' };
+      }
+      if (!endsPunct) {
+        return { valid: false, reason: 'Remember to end with a period (.), exclamation (!), or question mark (?).' };
+      }
+      if (!hasKeyword) {
+        return { valid: false, reason: 'Include a landform word (mountain, river, beach, valley, island, desert, hill, lake).' };
+      }
+      return { valid: true, reason: 'Great complete sentence!' };
+    }
+
+    /* =====================================================================
+       ACTIVITY 1: WATCH VIDEO1 & WRITE 3 SENTENCES
+    ===================================================================== */
+    function checkActivity1() {
+      if (activityState[1].checked) return;
+
+      const inputs = [
+        document.getElementById('act1-s1'),
+        document.getElementById('act1-s2'),
+        document.getElementById('act1-s3')
+      ];
+
+      let score = 0;
+      const notes = [];
+
+      inputs.forEach((inp, idx) => {
+        const res = evaluateStudentSentence(inp.value);
+        inp.disabled = true;
+        if (res.valid) {
+          score++;
+          inp.classList.add('answer-correct');
+          notes.push(`Sentence ${idx + 1}: ✅ ${res.reason}`);
+        } else {
+          inp.classList.add('answer-incorrect');
+          notes.push(`Sentence ${idx + 1}: ❌ ${res.reason}`);
+        }
+      });
+
+      activityState[1] = {
+        checked: true,
+        score,
+        max: 3,
+        details: `${score}/3 valid sentences written`
+      };
+
+      const fb = document.getElementById('feedback-1');
+      fb.innerHTML = notes.join('<br/>');
+      fb.className = `mb-6 p-4 rounded-2xl font-bold text-sm border-2 ${
+        score === 3
+          ? 'bg-emerald-50 border-emerald-400 text-emerald-900 dark:bg-emerald-950 dark:border-emerald-700 dark:text-emerald-200'
+          : 'bg-amber-50 border-amber-400 text-amber-900 dark:bg-amber-950 dark:border-amber-700 dark:text-amber-200'
+      }`;
+      fb.classList.remove('hidden');
+
+      lockCheckButton('check-btn-1', 'status-badge-1', `${score} / 3 Correct`);
+      updateProgressUI();
+      showToast(`Activity 1 checked! You scored ${score}/3.`, score === 3 ? 'success' : 'info');
+    }
+
+    /* =====================================================================
+       ACTIVITY 2: READ STORY & IMAGE2 - WRITE 3 SENTENCES
+    ===================================================================== */
+    function checkActivity2() {
+      if (activityState[2].checked) return;
+
+      const inputs = [
+        document.getElementById('act2-s1'),
+        document.getElementById('act2-s2'),
+        document.getElementById('act2-s3')
+      ];
+
+      let score = 0;
+      const notes = [];
+
+      inputs.forEach((inp, idx) => {
+        const res = evaluateStudentSentence(inp.value);
+        inp.disabled = true;
+        if (res.valid) {
+          score++;
+          inp.classList.add('answer-correct');
+          notes.push(`Sentence ${idx + 1}: ✅ ${res.reason}`);
+        } else {
+          inp.classList.add('answer-incorrect');
+          notes.push(`Sentence ${idx + 1}: ❌ ${res.reason}`);
+        }
+      });
+
+      activityState[2] = {
+        checked: true,
+        score,
+        max: 3,
+        details: `${score}/3 valid story & image sentences`
+      };
+
+      const fb = document.getElementById('feedback-2');
+      fb.innerHTML = notes.join('<br/>');
+      fb.className = `mb-6 p-4 rounded-2xl font-bold text-sm border-2 ${
+        score === 3
+          ? 'bg-emerald-50 border-emerald-400 text-emerald-900 dark:bg-emerald-950 dark:border-emerald-700 dark:text-emerald-200'
+          : 'bg-amber-50 border-amber-400 text-amber-900 dark:bg-amber-950 dark:border-amber-700 dark:text-amber-200'
+      }`;
+      fb.classList.remove('hidden');
+
+      lockCheckButton('check-btn-2', 'status-badge-2', `${score} / 3 Correct`);
+      updateProgressUI();
+      showToast(`Activity 2 checked! You scored ${score}/3.`, score === 3 ? 'success' : 'info');
+    }
+
+    /* =====================================================================
+       ACTIVITY 3: 16-LINE A1 CONVERSATION WITH CROSS-OUT DROPDOWNS
+    ===================================================================== */
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function initActivity3() {
+      shuffledDialogueOptions = shuffleArray(DIALOGUE_PAIRS.map((p) => ({ id: p.id, text: p.b })));
+      const container = document.getElementById('dialogue-container');
+
+      container.innerHTML = DIALOGUE_PAIRS.map((pair, idx) => {
+        const optionsHtml = shuffledDialogueOptions
+          .map((opt) => `<option value="${opt.id}">${opt.text}</option>`)
+          .join('');
+
+        return `
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700 space-y-3">
+            <!-- Student A Line -->
+            <div class="flex items-start gap-3">
+              <span class="px-2.5 py-1 rounded-lg bg-sky-600 text-white text-xs font-extrabold shrink-0 mt-0.5">Student A</span>
+              <p class="font-bold text-slate-800 dark:text-slate-100 text-sm sm:text-base">${pair.a}</p>
+            </div>
+            <!-- Student B Dropdown -->
+            <div class="flex flex-col sm:flex-row sm:items-center gap-2 pl-0 sm:pl-6">
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-xs font-extrabold shrink-0 w-fit">Student B</span>
+              <select id="dialogue-sel-${idx}" data-expected="${pair.id}" onchange="updateDialogueCrossOuts()"
+                class="dialogue-select shiny-blue-box w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white font-bold text-sm">
+                <option value="">-- Choose Student B's response --</option>
+                ${optionsHtml}
+              </select>
+            </div>
+            <div id="dialogue-corr-${idx}" class="hidden text-xs font-extrabold text-rose-600 dark:text-rose-400 pl-6"></div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateDialogueCrossOuts() {
+      const selects = Array.from(document.querySelectorAll('.dialogue-select'));
+      const selectedValues = selects.map((s) => s.value).filter(Boolean);
+
+      selects.forEach((sel) => {
+        const currentVal = sel.value;
+        Array.from(sel.options).forEach((opt) => {
+          if (!opt.value) return;
+          const origObj = shuffledDialogueOptions.find((o) => o.id === opt.value);
+          const isUsedElsewhere = selectedValues.includes(opt.value) && opt.value !== currentVal;
+
+          if (isUsedElsewhere) {
+            opt.disabled = true;
+            opt.classList.add('used-option');
+            opt.textContent = `✗ [Used] ${origObj.text}`;
+          } else {
+            opt.disabled = false;
+            opt.classList.remove('used-option');
+            opt.textContent = origObj.text;
+          }
+        });
+      });
+    }
+
+    function checkActivity3() {
+      if (activityState[3].checked) return;
+
+      const selects = Array.from(document.querySelectorAll('.dialogue-select'));
+      let score = 0;
+
+      selects.forEach((sel, idx) => {
+        const expected = sel.dataset.expected;
+        const chosen = sel.value;
+        sel.disabled = true;
+
+        if (chosen === expected) {
+          score++;
+          sel.classList.add('answer-correct');
+        } else {
+          sel.classList.add('answer-incorrect');
+          const rightLine = DIALOGUE_PAIRS[idx].b;
+          const corrEl = document.getElementById(`dialogue-corr-${idx}`);
+          corrEl.textContent = `Correct response: ${rightLine}`;
+          corrEl.classList.remove('hidden');
+        }
+      });
+
+      activityState[3] = {
+        checked: true,
+        score,
+        max: 8,
+        details: `${score}/8 conversation turns matched`
+      };
+
+      const fb = document.getElementById('feedback-3');
+      fb.textContent = `You matched ${score} out of 8 responses in the 16-line conversation!`;
+      fb.className = `mb-6 p-4 rounded-2xl font-bold text-sm border-2 ${
+        score >= 6
+          ? 'bg-emerald-50 border-emerald-400 text-emerald-900 dark:bg-emerald-950 dark:border-emerald-700 dark:text-emerald-200'
+          : 'bg-amber-50 border-amber-400 text-amber-900 dark:bg-amber-950 dark:border-amber-700 dark:text-amber-200'
+      }`;
+      fb.classList.remove('hidden');
+
+      lockCheckButton('check-btn-3', 'status-badge-3', `${score} / 8 Correct`);
+      updateProgressUI();
+      showToast(`Activity 3 checked! Score: ${score}/8.`, score >= 6 ? 'success' : 'info');
+    }
+
+    /* =====================================================================
+       ACTIVITY 4: LISTEN AND WRITE (AUDIO 1 - 8)
+    ===================================================================== */
+    function initActivity4() {
+      const container = document.getElementById('dictation-list');
+      container.innerHTML = DICTATION_ITEMS.map((item) => `
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700">
+          <div class="flex flex-wrap items-center gap-3 mb-2.5">
+            <span class="px-3 py-1 rounded-xl bg-purple-600 text-white font-extrabold text-xs">
+              🎧 ${item.audio}
+            </span>
+            <audio controls class="h-9 flex-1 min-w-[200px]">
+              <source src="${item.audio}.mp3" type="audio/mpeg" />
+              <source src="${item.audio}.wav" type="audio/wav" />
+            </audio>
+            <button type="button" onclick="speakText('${item.answer.replace(/'/g, "\\'")}')"
+              class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-purple-100 hover:bg-purple-200 text-purple-900 dark:bg-purple-900/60 dark:text-purple-200 transition">
+              🔊 Listen Aloud
+            </button>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <label for="dict-input-${item.num}" class="font-extrabold text-base text-slate-800 dark:text-slate-100">${item.num}.</label>
+            <input type="text" id="dict-input-${item.num}" placeholder="Type what you hear..."
+              class="shiny-blue-box w-full px-4 py-2.5 rounded-xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white font-bold text-sm sm:text-base" />
+          </div>
+          <p id="dict-key-${item.num}" class="hidden mt-2 ml-6 text-xs font-extrabold text-rose-600 dark:text-rose-400"></p>
+        </div>
+      `).join('');
+    }
+
+    function normalizeSentenceForCompare(str) {
+      return str
+        .trim()
+        .toLowerCase()
+        .replace(/[.!?]+$/, '')
+        .replace(/\s+/g, ' ');
+    }
+
+    function checkActivity4() {
+      if (activityState[4].checked) return;
+
+      let score = 0;
+      DICTATION_ITEMS.forEach((item) => {
+        const inp = document.getElementById(`dict-input-${item.num}`);
+        const keyEl = document.getElementById(`dict-key-${item.num}`);
+        inp.disabled = true;
+
+        const userClean = normalizeSentenceForCompare(inp.value);
+        const keyClean = normalizeSentenceForCompare(item.answer);
+
+        if (userClean === keyClean && userClean.length > 0) {
+          score++;
+          inp.classList.add('answer-correct');
+        } else {
+          inp.classList.add('answer-incorrect');
+          keyEl.textContent = `Answer Key: ${item.answer}`;
+          keyEl.classList.remove('hidden');
+        }
+      });
+
+      activityState[4] = {
+        checked: true,
+        score,
+        max: 8,
+        details: `${score}/8 dictation sentences accurate`
+      };
+
+      const fb = document.getElementById('feedback-4');
+      fb.textContent = `You wrote ${score} out of 8 sentences accurately!`;
+      fb.className = `mb-6 p-4 rounded-2xl font-bold text-sm border-2 ${
+        score >= 6
+          ? 'bg-emerald-50 border-emerald-400 text-emerald-900 dark:bg-emerald-950 dark:border-emerald-700 dark:text-emerald-200'
+          : 'bg-amber-50 border-amber-400 text-amber-900 dark:bg-amber-950 dark:border-amber-700 dark:text-amber-200'
+      }`;
+      fb.classList.remove('hidden');
+
+      lockCheckButton('check-btn-4', 'status-badge-4', `${score} / 8 Correct`);
+      updateProgressUI();
+      showToast(`Activity 4 checked! You scored ${score}/8.`, score >= 6 ? 'success' : 'info');
+    }
+
+    /* =====================================================================
+       ACTIVITY 6: 24-SQUARE PUZZLE (IMAGE3) + TIMER + DO AGAIN
+    ===================================================================== */
+    function initActivity6Puzzle() {
+      const targetImg = document.getElementById('puzzle-target-img');
+      const testImg = new Image();
+      testImg.onload = () => {
+        puzzleImageSrc = 'Image3.jpg';
+        targetImg.src = puzzleImageSrc;
+        setupShuffledPuzzle();
+      };
+      testImg.onerror = () => {
+        const testPng = new Image();
+        testPng.onload = () => {
+          puzzleImageSrc = 'Image3.png';
+          targetImg.src = puzzleImageSrc;
+          setupShuffledPuzzle();
+        };
+        testPng.onerror = () => {
+          puzzleImageSrc = createRichPuzzleLandformsDataURL();
+          targetImg.src = puzzleImageSrc;
+          setupShuffledPuzzle();
+        };
+        testPng.src = 'Image3.png';
+      };
+      testImg.src = 'Image3.jpg';
+    }
+
+    function createRichPuzzleLandformsDataURL() {
+      // Rich, colorful 6x4 distinct visual regions so every puzzle square is easy and fun to recognize
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="900" height="600">
+          <defs>
+            <linearGradient id="pSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0284c7"/>
+              <stop offset="60%" stop-color="#38bdf8"/>
+              <stop offset="100%" stop-color="#e0f2fe"/>
+            </linearGradient>
+          </defs>
+          <rect width="900" height="600" fill="url(#pSky)"/>
+          <!-- Bright Sun & Clouds -->
+          <circle cx="110" cy="95" r="52" fill="#facc15"/>
+          <g fill="#ffffff" opacity="0.9">
+            <circle cx="320" cy="85" r="28"/><circle cx="350" cy="80" r="34"/><circle cx="382" cy="88" r="26"/>
+            <circle cx="660" cy="75" r="24"/><circle cx="690" cy="70" r="30"/><circle cx="718" cy="78" r="22"/>
+          </g>
+          <!-- Left Snow-Capped Mountains -->
+          <polygon points="0,410 165,140 330,410" fill="#475569"/>
+          <polygon points="165,140 120,215 150,202 165,225 182,202 210,215" fill="#ffffff"/>
+          <polygon points="190,410 345,175 500,410" fill="#64748b"/>
+          <polygon points="345,175 305,235 332,225 345,245 362,225 385,235" fill="#f8fafc"/>
+          <!-- Desert Dunes Right Back -->
+          <path d="M470,380 Q620,240 760,370 T900,340 L900,450 L470,450 Z" fill="#f59e0b"/>
+          <circle cx="790" cy="285" r="9" fill="#15803d"/>
+          <rect x="786" y="260" width="8" height="45" rx="4" fill="#16a34a"/>
+          <rect x="774" y="272" width="14" height="6" rx="3" fill="#16a34a"/>
+          <!-- Green Hills & Valley -->
+          <path d="M0,380 Q240,310 490,410 L490,600 L0,600 Z" fill="#22c55e"/>
+          <path d="M0,445 Q220,395 450,470 L450,600 L0,600 Z" fill="#15803d"/>
+          <!-- Winding Blue River -->
+          <path d="M270,385 C315,435 190,490 295,600 L375,600 C275,495 395,435 315,385 Z" fill="#0ea5e9"/>
+          <!-- Golden Beach & Ocean & Island -->
+          <path d="M440,425 Q670,395 900,430 L900,600 L440,600 Z" fill="#fde047"/>
+          <path d="M540,460 Q720,440 900,465 L900,600 L540,600 Z" fill="#0369a1"/>
+          <ellipse cx="760" cy="525" rx="82" ry="26" fill="#facc15"/>
+          <rect x="756" y="472" width="8" height="45" fill="#78350f"/>
+          <circle cx="760" cy="468" r="24" fill="#16a34a"/>
+          <!-- Sailboat -->
+          <polygon points="610,515 655,515 645,530 620,530" fill="#ef4444"/>
+          <polygon points="632,480 632,512 652,512" fill="#ffffff"/>
+        </svg>
+      `;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    function setupShuffledPuzzle() {
+      const indices = Array.from({ length: 24 }, (_, i) => i);
+      puzzleTilesOrder = shuffleArray(indices);
+      // Ensure not already solved on start
+      if (puzzleTilesOrder.every((val, idx) => val === idx)) {
+        [puzzleTilesOrder[0], puzzleTilesOrder[1]] = [puzzleTilesOrder[1], puzzleTilesOrder[0]];
+      }
+      selectedTileSlot = null;
+      renderPuzzleGrid();
+      startPuzzleTimer();
+    }
+
+    function startPuzzleTimer() {
+      clearInterval(puzzleTimerInterval);
+      puzzleSeconds = 0;
+      puzzleStarted = true;
+      updateTimerDisplay();
+      puzzleTimerInterval = setInterval(() => {
+        if (!activityState[6].checked) {
+          puzzleSeconds++;
+          updateTimerDisplay();
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const mins = String(Math.floor(puzzleSeconds / 60)).padStart(2, '0');
+      const secs = String(puzzleSeconds % 60).padStart(2, '0');
+      document.getElementById('puzzle-timer').textContent = `${mins}:${secs}`;
+    }
+
+    function renderPuzzleGrid() {
+      const grid = document.getElementById('puzzle-grid');
+      const locked = activityState[6].checked;
+      let correctCount = 0;
+
+      grid.innerHTML = puzzleTilesOrder.map((origIdx, slotIdx) => {
+        const origCol = origIdx % 6;
+        const origRow = Math.floor(origIdx / 6);
+        const bgPosX = (origCol / 5) * 100;
+        const bgPosY = (origRow / 3) * 100;
+        const isCorrect = origIdx === slotIdx;
+        if (isCorrect) correctCount++;
+
+        let extraClass = '';
+        if (selectedTileSlot === slotIdx) extraClass += ' selected-tile';
+        if (locked) {
+          extraClass += isCorrect ? ' tile-correct' : ' tile-incorrect';
+        }
+
+        return `
+          <div
+            class="puzzle-tile w-full h-full bg-no-repeat ${extraClass}"
+            draggable="${!locked}"
+            data-slot="${slotIdx}"
+            style="background-image: url('${puzzleImageSrc}'); background-size: 600% 400%; background-position: ${bgPosX}% ${bgPosY}%;"
+            ondragstart="onPuzzleDragStart(event, ${slotIdx})"
+            ondragover="event.preventDefault()"
+            ondrop="onPuzzleDrop(event, ${slotIdx})"
+            onclick="onPuzzleTileClick(${slotIdx})"
+            title="Square ${slotIdx + 1}"
+          ></div>
+        `;
+      }).join('');
+
+      document.getElementById('puzzle-placed-count').textContent = `${correctCount} / 24 in right spot`;
+    }
+
+    let draggedPuzzleSlot = null;
+
+    function onPuzzleDragStart(e, slotIdx) {
+      if (activityState[6].checked) return;
+      draggedPuzzleSlot = slotIdx;
+      e.dataTransfer.setData('text/plain', String(slotIdx));
+    }
+
+    function onPuzzleDrop(e, targetSlotIdx) {
+      e.preventDefault();
+      if (activityState[6].checked) return;
+      const fromSlot = draggedPuzzleSlot !== null ? draggedPuzzleSlot : parseInt(e.dataTransfer.getData('text/plain'), 10);
+      if (!isNaN(fromSlot) && fromSlot !== targetSlotIdx) {
+        swapPuzzleTiles(fromSlot, targetSlotIdx);
+      }
+      draggedPuzzleSlot = null;
+    }
+
+    // Touch & Click tap-to-swap support for mobile/tablet compatibility
+    function onPuzzleTileClick(slotIdx) {
+      if (activityState[6].checked) return;
+      if (selectedTileSlot === null) {
+        selectedTileSlot = slotIdx;
+        renderPuzzleGrid();
+      } else if (selectedTileSlot === slotIdx) {
+        selectedTileSlot = null;
+        renderPuzzleGrid();
+      } else {
+        swapPuzzleTiles(selectedTileSlot, slotIdx);
+        selectedTileSlot = null;
+      }
+    }
+
+    function swapPuzzleTiles(slotA, slotB) {
+      [puzzleTilesOrder[slotA], puzzleTilesOrder[slotB]] = [puzzleTilesOrder[slotB], puzzleTilesOrder[slotA]];
+      renderPuzzleGrid();
+    }
+
+    function resetPuzzle() {
+      if (activityState[6].checked) {
+        showToast('Activity 6 is already checked and locked.', 'info');
+        return;
+      }
+      setupShuffledPuzzle();
+      showToast('Puzzle shuffled! Timer restarted.', 'info');
+    }
+
+    function checkActivity6() {
+      if (activityState[6].checked) return;
+
+      clearInterval(puzzleTimerInterval);
+      let correctCount = 0;
+      puzzleTilesOrder.forEach((origIdx, slotIdx) => {
+        if (origIdx === slotIdx) correctCount++;
+      });
+
+      activityState[6] = {
+        checked: true,
+        score: correctCount,
+        max: 24,
+        details: `${correctCount}/24 pieces placed in ${document.getElementById('puzzle-timer').textContent}`
+      };
+
+      selectedTileSlot = null;
+      renderPuzzleGrid();
+
+      const resetBtn = document.getElementById('puzzle-reset-btn');
+      resetBtn.disabled = true;
+      resetBtn.classList.add('opacity-50', 'cursor-not-allowed');
+
+      const fb = document.getElementById('feedback-6');
+      fb.textContent = `Puzzle checked! You placed ${correctCount} out of 24 squares in the exact right position in ${document.getElementById('puzzle-timer').textContent}.`;
+      fb.className = `mb-6 p-4 rounded-2xl font-bold text-sm border-2 ${
+        correctCount >= 18
+          ? 'bg-emerald-50 border-emerald-400 text-emerald-900 dark:bg-emerald-950 dark:border-emerald-700 dark:text-emerald-200'
+          : 'bg-amber-50 border-amber-400 text-amber-900 dark:bg-amber-950 dark:border-amber-700 dark:text-amber-200'
+      }`;
+      fb.classList.remove('hidden');
+
+      lockCheckButton('check-btn-6', 'status-badge-6', `${correctCount} / 24 Pieces`);
+      updateProgressUI();
+      showToast(`Activity 6 checked! ${correctCount}/24 pieces correct.`, correctCount === 24 ? 'success' : 'info');
+    }
+
+    /* =====================================================================
+       ACTIVITY 7: LISTEN, READ & MULTIPLE CHOICE
+    ===================================================================== */
+    function speakPassage() {
+      const passage = 'Landforms are natural parts of the Earth. Some landforms are big, and some are small. A mountain is very high. A hill is smaller than a mountain. A river has moving water. A lake has still water. A valley is low land between mountains or hills. A desert is very dry and has little rain. An island is land with water all around it. A beach has sand near the ocean or sea. People can visit many different landforms. Each landform is special. We can see landforms in many places around the world. They help make our Earth beautiful and interesting.';
+      speakText(passage);
+    }
+
+    function initActivity7() {
+      const container = document.getElementById('mcq-container');
+      container.innerHTML = MCQ_ITEMS.map((item) => `
+        <div id="mcq-card-${item.qNum}" class="p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700">
+          <p class="font-extrabold text-base sm:text-lg text-slate-900 dark:text-white mb-3">${item.question}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            ${item.options.map((opt) => `
+              <label id="mcq-opt-${item.qNum}-${opt.key}"
+                class="shiny-blue-box flex items-center gap-2.5 p-3 rounded-xl bg-white dark:bg-slate-800 cursor-pointer font-bold text-sm sm:text-base text-slate-800 dark:text-slate-100 hover:bg-sky-50 dark:hover:bg-slate-700 transition">
+                <input type="radio" name="mcq-${item.qNum}" value="${opt.key}" class="w-4 h-4 accent-sky-600" />
+                <span>${opt.text}</span>
+              </label>
+            `).join('')}
+          </div>
+          <p id="mcq-fb-${item.qNum}" class="hidden mt-2.5 text-xs font-extrabold"></p>
+        </div>
+      `).join('');
+    }
+
+    function checkActivity7() {
+      if (activityState[7].checked) return;
+
+      let score = 0;
+      MCQ_ITEMS.forEach((item) => {
+        const radios = document.querySelectorAll(`input[name="mcq-${item.qNum}"]`);
+        let chosen = null;
+        radios.forEach((r) => {
+          if (r.checked) chosen = r.value;
+          r.disabled = true;
+        });
+
+        const fbEl = document.getElementById(`mcq-fb-${item.qNum}`);
+        if (chosen === item.correct) {
+          score++;
+          const labelEl = document.getElementById(`mcq-opt-${item.qNum}-${chosen}`);
+          labelEl.classList.add('answer-correct');
+          fbEl.textContent = '✅ Correct!';
+          fbEl.className = 'mt-2.5 text-xs font-extrabold text-emerald-700 dark:text-emerald-400';
+        } else {
+          if (chosen) {
+            document.getElementById(`mcq-opt-${item.qNum}-${chosen}`).classList.add('answer-incorrect');
+          }
+          document.getElementById(`mcq-opt-${item.qNum}-${item.correct}`).classList.add('answer-correct');
+          const rightText = item.options.find((o) => o.key === item.correct).text;
+          fbEl.textContent = `❌ Correct Answer: ${rightText}`;
+          fbEl.className = 'mt-2.5 text-xs font-extrabold text-rose-600 dark:text-rose-400';
+        }
+        fbEl.classList.remove('hidden');
+      });
+
+      activityState[7] = {
+        checked: true,
+        score,
+        max: 4,
+        details: `${score}/4 reading comprehension questions`
+      };
+
+      const fb = document.getElementById('feedback-7');
+      fb.textContent = `You answered ${score} out of 4 reading questions correctly!`;
+      fb.className = `mb-6 p-4 rounded-2xl font-bold text-sm border-2 ${
+        score >= 3
+          ? 'bg-emerald-50 border-emerald-400 text-emerald-900 dark:bg-emerald-950 dark:border-emerald-700 dark:text-emerald-200'
+          : 'bg-amber-50 border-amber-400 text-amber-900 dark:bg-amber-950 dark:border-amber-700 dark:text-amber-200'
+      }`;
+      fb.classList.remove('hidden');
+
+      lockCheckButton('check-btn-7', 'status-badge-7', `${score} / 4 Correct`);
+      updateProgressUI();
+      showToast(`Activity 7 checked! Score: ${score}/4.`, score >= 3 ? 'success' : 'info');
+    }
+
+    /* =====================================================================
+       ACTIVITY 8: 10 A1 SENTENCE UNSCRAMBLE (DRAG & DROP + TAP + AUDIO)
+    ===================================================================== */
+    function initActivity8() {
+      unscrambleState = UNSCRAMBLE_SENTENCES.map((sentence, idx) => {
+        const words = sentence.split(' ');
+        let shuffled = shuffleArray(words.map((w, i) => ({ id: `${idx}-${i}`, text: w })));
+        if (shuffled.map((w) => w.text).join(' ') === sentence) {
+          shuffled.reverse();
+        }
+        return {
+          target: sentence,
+          bank: shuffled,
+          answer: []
+        };
+      });
+      renderActivity8();
+    }
+
+    function renderActivity8() {
+      const container = document.getElementById('unscramble-container');
+      const locked = activityState[8].checked;
+
+      container.innerHTML = unscrambleState.map((item, sIdx) => {
+        const userBuilt = item.answer.map((w) => w.text).join(' ');
+        const isCorrect = locked && userBuilt === item.target;
+        const boxClass = locked ? (isCorrect ? 'answer-correct' : 'answer-incorrect') : 'shiny-blue-box';
+
+        return `
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <span class="font-extrabold text-sm text-teal-800 dark:text-teal-300">Sentence ${sIdx + 1} of 10</span>
+              <button type="button" onclick="playSentenceAudio(${sIdx})"
+                class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-teal-600 hover:bg-teal-700 text-white shadow-sm transition flex items-center gap-1.5">
+                <span>🔊</span>
+                <span>Listen to Sentence ${sIdx + 1}</span>
+              </button>
+            </div>
+
+            <!-- Drop Zone for Constructed Sentence -->
+            <div
+              ondragover="event.preventDefault()"
+              ondrop="onSentenceDrop(event, ${sIdx}, 'answer')"
+              class="${boxClass} min-h-[54px] p-2.5 rounded-xl bg-white dark:bg-slate-800 flex flex-wrap items-center gap-2 mb-3"
+            >
+              ${
+                item.answer.length === 0
+                  ? `<span class="text-xs font-bold text-slate-400 italic">Drag or tap words below to build sentence ${sIdx + 1}...</span>`
+                  : item.answer.map((w, wIdx) => `
+                      <button type="button"
+                        draggable="${!locked}"
+                        ondragstart="onWordDragStart(event, ${sIdx}, 'answer', ${wIdx})"
+                        onclick="moveWord(${sIdx}, 'answer', ${wIdx})"
+                        class="word-chip px-3 py-1.5 rounded-xl bg-sky-600 text-white font-extrabold text-sm shadow-sm">
+                        ${w.text}
+                      </button>
+                    `).join('')
+              }
+            </div>
+
+            <!-- Scrambled Word Bank -->
+            <div
+              ondragover="event.preventDefault()"
+              ondrop="onSentenceDrop(event, ${sIdx}, 'bank')"
+              class="min-h-[44px] p-2 rounded-xl bg-slate-200/70 dark:bg-slate-800/60 flex flex-wrap items-center gap-2"
+            >
+              ${item.bank.map((w, wIdx) => `
+                <button type="button"
+                  draggable="${!locked}"
+                  ondragstart="onWordDragStart(event, ${sIdx}, 'bank', ${wIdx})"
+                  onclick="moveWord(${sIdx}, 'bank', ${wIdx})"
+                  class="word-chip px-3 py-1.5 rounded-xl bg-white dark:bg-slate-700 text-slate-800 dark:text-slate-100 border border-slate-300 dark:border-slate-600 font-extrabold text-sm shadow-sm hover:bg-amber-50 dark:hover:bg-slate-600">
+                  ${w.text}
+                </button>
+              `).join('')}
+            </div>
+
+            ${
+              locked && !isCorrect
+                ? `<p class="mt-2 text-xs font-extrabold text-rose-600 dark:text-rose-400">Correct Sentence: ${item.target}</p>`
+                : ''
+            }
+          </div>
+        `;
+      }).join('');
+    }
+
+    let draggedWordMeta = null;
+
+    function onWordDragStart(e, sIdx, zone, wIdx) {
+      if (activityState[8].checked) return;
+      draggedWordMeta = { sIdx, zone, wIdx };
+    }
+
+    function onSentenceDrop(e, targetSIdx, targetZone) {
+      e.preventDefault();
+      if (activityState[8].checked || !draggedWordMeta) return;
+      if (draggedWordMeta.sIdx !== targetSIdx) return;
+
+      const item = unscrambleState[targetSIdx];
+      const [moved] = item[draggedWordMeta.zone].splice(draggedWordMeta.wIdx, 1);
+      item[targetZone].push(moved);
+      draggedWordMeta = null;
+      renderActivity8();
+    }
+
+    function moveWord(sIdx, fromZone, wIdx) {
+      if (activityState[8].checked) return;
+      const item = unscrambleState[sIdx];
+      const toZone = fromZone === 'bank' ? 'answer' : 'bank';
+      const [moved] = item[fromZone].splice(wIdx, 1);
+      item[toZone].push(moved);
+      renderActivity8();
+    }
+
+    function playSentenceAudio(sIdx) {
+      const sentence = UNSCRAMBLE_SENTENCES[sIdx];
+      // Try optional local SentenceX.mp3 first, seamlessly fall back to Web Speech API
+      const audio = new Audio(`Sentence${sIdx + 1}.mp3`);
+      audio.play().catch(() => {
+        speakText(sentence);
+      });
+    }
+
+    function checkActivity8() {
+      if (activityState[8].checked) return;
+
+      let score = 0;
+      unscrambleState.forEach((item) => {
+        const built = item.answer.map((w) => w.text).join(' ');
+        if (built === item.target) score++;
+      });
+
+      activityState[8] = {
+        checked: true,
+        score,
+        max: 10,
+        details: `${score}/10 sentences ordered correctly`
+      };
+
+      renderActivity8();
+
+      const fb = document.getElementById('feedback-8');
+      fb.textContent = `You built ${score} out of 10 landform sentences correctly!`;
+      fb.className = `mb-6 p-4 rounded-2xl font-bold text-sm border-2 ${
+        score >= 7
+          ? 'bg-emerald-50 border-emerald-400 text-emerald-900 dark:bg-emerald-950 dark:border-emerald-700 dark:text-emerald-200'
+          : 'bg-amber-50 border-amber-400 text-amber-900 dark:bg-amber-950 dark:border-amber-700 dark:text-amber-200'
+      }`;
+      fb.classList.remove('hidden');
+
+      lockCheckButton('check-btn-8', 'status-badge-8', `${score} / 10 Correct`);
+      updateProgressUI();
+      showToast(`Activity 8 checked! You scored ${score}/10.`, score >= 7 ? 'success' : 'info');
+    }
+
+    function lockCheckButton(btnId, badgeId, badgeText) {
+      const btn = document.getElementById(btnId);
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = '🔒 Answers Locked';
+        btn.classList.add('opacity-55', 'cursor-not-allowed');
+      }
+      const badge = document.getElementById(badgeId);
+      if (badge) {
+        badge.textContent = badgeText;
+        badge.className = 'text-xs font-extrabold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/70 dark:text-emerald-300';
+      }
+    }
+
+    /* =====================================================================
+       SUBMIT WORKSHEET, ANALYTICS CHARTS & 8 RECOMMENDATIONS
+    ===================================================================== */
+    function submitWorksheet() {
+      // Allow user to check results even if not all activities are completed
+      const nameVal = document.getElementById('student-name').value.trim() || 'Student Explorer';
+      const dateVal = document.getElementById('student-date').value || new Date().toISOString().slice(0, 10);
+
+      document.getElementById('res-student-name').textContent = nameVal;
+      document.getElementById('res-student-date').textContent = dateVal;
+
+      const activitiesMeta = [
+        { key: 1, name: 'Activity 1', skill: 'Video Writing', color: '#0ea5e9' },
+        { key: 2, name: 'Activity 2', skill: 'Story & Image', color: '#10b981' },
+        { key: 3, name: 'Activity 3', skill: 'A1 Dialogue', color: '#6366f1' },
+        { key: 4, name: 'Activity 4', skill: 'Listening Dictation', color: '#a855f7' },
+        { key: 6, name: 'Activity 6', skill: '24-Piece Puzzle', color: '#f59e0b' },
+        { key: 7, name: 'Activity 7', skill: 'Reading Quiz', color: '#f43f5e' },
+        { key: 8, name: 'Activity 8', skill: 'Sentence Order', color: '#14b8a6' }
+      ];
+
+      let totalEarned = 0;
+      let totalPossible = 0;
+      let checkedActivities = 0;
+
+      const breakdown = activitiesMeta.map((meta) => {
+        const st = activityState[meta.key];
+        const pct = st.checked ? Math.round((st.score / st.max) * 100) : 0;
+        totalEarned += st.score;
+        totalPossible += st.max;
+        if (st.checked) checkedActivities++;
+        return {
+          ...meta,
+          checked: st.checked,
+          score: st.score,
+          max: st.max,
+          pct,
+          details: st.details
+        };
+      });
+
+      const overallPercent = Math.round((totalEarned / totalPossible) * 100);
+      document.getElementById('res-overall-percent').textContent = `${overallPercent}%`;
+      document.getElementById('res-overall-points').textContent = `${totalEarned} / ${totalPossible} Total Points (${checkedActivities}/7 Activities Checked)`;
+
+      // Personalized Teacher Feedback
+      let feedbackMsg = '';
+      if (checkedActivities === 0) {
+        feedbackMsg = `Hello ${nameVal}! You opened your results report before checking any activities. Go back and click "Check Answers" in each activity to see your full landform mastery grow!`;
+      } else if (overallPercent >= 85) {
+        feedbackMsg = `Outstanding work, ${nameVal}! You are a true Landforms Expert in Mr. Rocha’s class! Your reading, listening, and sentence-building skills are super strong.`;
+      } else if (overallPercent >= 60) {
+        feedbackMsg = `Great effort, ${nameVal}! You understand many landforms like mountains, rivers, and islands. Review the 8 recommendations below to reach 100%!`;
+      } else {
+        feedbackMsg = `Good start, ${nameVal}! Keep practicing your landform vocabulary and check any remaining activities. Every practice step makes your English stronger!`;
+      }
+      document.getElementById('res-teacher-feedback').textContent = feedbackMsg;
+
+      renderResultsTable(breakdown);
+      renderColorfulBarChart(breakdown);
+      renderColorfulDonutAndSkills(breakdown, overallPercent, checkedActivities);
+      renderEightRecommendations(breakdown, nameVal);
+
+      goToSection(8);
+    }
+
+    function renderResultsTable(breakdown) {
+      const tbody = document.getElementById('results-table-body');
+      tbody.innerHTML = breakdown.map((b) => `
+        <tr class="hover:bg-sky-50/50 dark:hover:bg-slate-700/40">
+          <td class="p-3.5 text-slate-900 dark:text-white">${b.name}</td>
+          <td class="p-3.5 text-slate-600 dark:text-slate-300">${b.skill}</td>
+          <td class="p-3.5">
+            ${
+              b.checked
+                ? `<span class="px-2.5 py-1 rounded-full text-xs bg-emerald-100 text-emerald-800 dark:bg-emerald-900/70 dark:text-emerald-300">Checked</span>`
+                : `<span class="px-2.5 py-1 rounded-full text-xs bg-amber-100 text-amber-800 dark:bg-amber-900/70 dark:text-amber-300">Not Checked</span>`
+            }
+          </td>
+          <td class="p-3.5 font-extrabold" style="color: ${b.color}">${b.score}/${b.max} (${b.pct}%)</td>
+          <td class="p-3.5 text-slate-600 dark:text-slate-300 text-xs">${b.details}</td>
+        </tr>
+      `).join('');
+    }
+
+    function renderColorfulBarChart(breakdown) {
+      const container = document.getElementById('results-bar-chart');
+      container.innerHTML = `
+        <div class="space-y-3">
+          ${breakdown.map((b) => `
+            <div>
+              <div class="flex justify-between text-xs font-extrabold mb-1">
+                <span class="text-slate-700 dark:text-slate-200">${b.name}: ${b.skill}</span>
+                <span style="color: ${b.color}">${b.pct}%</span>
+              </div>
+              <div class="w-full h-5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden p-0.5">
+                <div class="h-full rounded-full transition-all duration-700 flex items-center justify-end pr-2 text-[10px] font-black text-white"
+                  style="width: ${Math.max(b.pct, 6)}%; background: linear-gradient(90deg, ${b.color}, #f59e0b);">
+                  ${b.pct > 15 ? b.pct + '%' : ''}
+                </div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderColorfulDonutAndSkills(breakdown, overallPercent, checkedActivities) {
+      const donutContainer = document.getElementById('results-donut-chart');
+      const radius = 52;
+      const circumference = 2 * Math.PI * radius;
+      const correctStroke = (overallPercent / 100) * circumference;
+
+      donutContainer.innerHTML = `
+        <div class="flex flex-wrap items-center gap-5">
+          <svg width="136" height="136" viewBox="0 0 136 136" class="shrink-0">
+            <circle cx="68" cy="68" r="${radius}" fill="none" stroke="#e2e8f0" stroke-width="16" />
+            <circle cx="68" cy="68" r="${radius}" fill="none" stroke="url(#donutGrad)" stroke-width="16"
+              stroke-dasharray="${correctStroke} ${circumference}" stroke-linecap="round"
+              transform="rotate(-90 68 68)" />
+            <defs>
+              <linearGradient id="donutGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#10b981"/>
+                <stop offset="50%" stop-color="#0ea5e9"/>
+                <stop offset="100%" stop-color="#8b5cf6"/>
+              </linearGradient>
+            </defs>
+            <text x="68" y="65" text-anchor="middle" font-size="22" font-weight="900" fill="#0ea5e9">${overallPercent}%</text>
+            <text x="68" y="83" text-anchor="middle" font-size="10" font-weight="800" fill="#64748b">ACCURACY</text>
+          </svg>
+          <div class="space-y-1.5 text-xs font-extrabold">
+            <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-emerald-500 inline-block"></span><span>Mastered Score: ${overallPercent}%</span></div>
+            <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-rose-500 inline-block"></span><span>Room to Grow: ${100 - overallPercent}%</span></div>
+            <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-amber-500 inline-block"></span><span>Activities Checked: ${checkedActivities} of 7</span></div>
+          </div>
+        </div>
+      `;
+
+      // Skill Mastery Bars
+      const writingAvg = Math.round(((breakdown[0].pct + breakdown[1].pct) / 2));
+      const listeningAvg = breakdown[3].pct;
+      const readingAvg = breakdown[5].pct;
+      const grammarDialogueAvg = Math.round(((breakdown[2].pct + breakdown[6].pct) / 2));
+
+      const skills = [
+        { label: '✍️ Writing & Description', val: writingAvg, grad: 'from-sky-500 to-cyan-400' },
+        { label: '🎧 Listening Comprehension', val: listeningAvg, grad: 'from-purple-500 to-pink-500' },
+        { label: '📖 Reading & Vocabulary', val: readingAvg, grad: 'from-rose-500 to-orange-400' },
+        { label: '💬 Dialogue & Sentence Structure', val: grammarDialogueAvg, grad: 'from-emerald-500 to-lime-500' }
+      ];
+
+      document.getElementById('results-skill-bars').innerHTML = skills.map((sk) => `
+        <div>
+          <div class="flex justify-between text-xs font-extrabold mb-0.5">
+            <span class="text-slate-700 dark:text-slate-200">${sk.label}</span>
+            <span class="text-sky-600 dark:text-sky-400">${sk.val}%</span>
+          </div>
+          <div class="w-full h-3 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+            <div class="h-full rounded-full bg-gradient-to-r ${sk.grad}" style="width: ${sk.val}%"></div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderEightRecommendations(breakdown, studentName) {
+      const recs = [];
+
+      // 1. Check incomplete activities
+      const unchecked = breakdown.filter((b) => !b.checked);
+      if (unchecked.length > 0) {
+        recs.push(`Complete and click "Check Answers" on the ${unchecked.length} remaining section(s): ${unchecked.map((u) => u.name).join(', ')}.`);
+      } else {
+        recs.push(`Amazing dedication, ${studentName}! You checked all 7 activities—try retaking the worksheet next week to beat your puzzle time.`);
+      }
+
+      // 2. Activity 1 & 2 Writing
+      if (breakdown[0].pct < 100 || breakdown[1].pct < 100) {
+        recs.push('Writing Practice (Activities 1 & 2): Start every English sentence with a capital letter, include a landform noun, and end with a period (.).');
+      } else {
+        recs.push('Writing Strength (Activities 1 & 2): Expand your landform sentences by adding color and size adjectives like "tall snowy mountain" or "wide blue river."');
+      }
+
+      // 3. Activity 3 Dialogue
+      if (breakdown[2].pct < 100) {
+        recs.push('Dialogue Clues (Activity 3): Match key question words from Student A (such as "moving water" → river, or "water all around" → island) to Student B’s replies.');
+      } else {
+        recs.push('Conversation Mastery (Activity 3): Practice reading the 16-line landform dialogue aloud with a classmate or family member.');
+      }
+
+      // 4. Activity 4 Dictation
+      if (breakdown[3].pct < 100) {
+        recs.push('Listening & Spelling (Activity 4): Replay Audio1–Audio8 slowly and check spelling of tricky landform words like "mountain," "valley," and "island."');
+      } else {
+        recs.push('Listening Excellence (Activity 4): You spelled all 8 dictated sentences accurately—try dictating them to a partner!');
+      }
+
+      // 5. Activity 6 Puzzle
+      if (breakdown[4].pct < 24) {
+        recs.push('Visual Spatial Strategy (Activity 6): Solve the 4 corners and top sky edge of Image3 first before matching the river and beach squares.');
+      } else {
+        recs.push('Puzzle Champion (Activity 6): You solved all 24 squares of Image3! Challenge yourself to describe every landform shown in the completed picture.');
+      }
+
+      // 6. Activity 7 Reading
+      if (breakdown[5].pct < 100) {
+        recs.push('Reading Comprehension (Activity 7): Re-read the "Landforms" passage and underline definitions: mountain (very high), river (moving water), island (water all around), valley (low land between hills).');
+      } else {
+        recs.push('Reading Star (Activity 7): You scored 100% on the reading quiz—try summarizing the passage in 3 own words without looking.');
+      }
+
+      // 7. Activity 8 Word Order
+      if (breakdown[6].pct < 100) {
+        recs.push('A1 Sentence Word Order (Activity 8): Remember English sentence order: Capitalized Subject ("A mountain" / "The river") + Verb ("is" / "flows") + Details + Period.');
+      } else {
+        recs.push('Grammar Ace (Activity 8): You built all 10 A1 landform sentences in perfect word order—write 2 new sentences of your own using the same pattern.');
+      }
+
+      // 8. Real-World Landform Connection
+      recs.push('Real-World Explorer Tip: Look at a map or globe of Earth with your family and point out one mountain range, one river, one desert, and one island!');
+
+      const listEl = document.getElementById('recommendations-list');
+      listEl.innerHTML = recs.slice(0, 8).map((rec) => `
+        <li class="p-3.5 rounded-2xl bg-white/90 dark:bg-slate-800/90 border border-amber-200 dark:border-slate-700 text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100 shadow-sm">
+          ${rec}
+        </li>
+      `).join('');
+    }
+
+    function printResults() {
+      window.scrollTo(0, 0);
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+      setTimeout(() => {
+        window.print();
+      }, 100);
+    }
+  </script>
+</body>
+</html>
