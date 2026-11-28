@@ -79,6 +79,29 @@
       margin: 0 auto;
     }
 
+    /* Enlarged 120% display for Image2 in Activity 2 while fitting completely without cropping */
+    .image2-enlarged-wrap {
+      width: 100%;
+      overflow-x: visible;
+    }
+
+    .media-fit-120 {
+      width: 100%;
+      height: auto;
+      max-height: 624px; /* 20% taller than standard 520px */
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 768px) {
+      .media-fit-120 {
+        width: 120%;
+        max-width: 120%;
+        margin-left: -10%;
+      }
+    }
+
     /* Crossed out option styling in dropdowns */
     option.used-option {
       text-decoration: line-through;
@@ -425,9 +448,9 @@
         </p>
       </div>
 
-      <!-- Image2: Full available width, fits completely and correctly -->
-      <div class="w-full rounded-2xl overflow-hidden border-2 border-sky-200 dark:border-slate-600 bg-slate-100 dark:bg-slate-900 p-2 mb-5">
-        <img src="Image2.jpg" alt="Landforms Story Illustration" class="media-fit rounded-xl"
+      <!-- Image2: 20% larger while fitting completely and correctly -->
+      <div class="image2-enlarged-wrap rounded-2xl border-2 border-sky-200 dark:border-slate-600 bg-slate-100 dark:bg-slate-900 p-2 mb-5">
+        <img src="Image2.jpg" alt="Landforms Story Illustration" class="media-fit-120 rounded-xl shadow-md"
           onerror="handleImageFallback(this, 'Image2', 'Landforms Scene: Tall Mountain, Green Valley, Winding River & Sunny Beach')" />
       </div>
 
@@ -887,47 +910,47 @@
       'landform', 'landforms', 'earth', 'water', 'sand', 'sea', 'ocean', 'high', 'dry'
     ];
 
-    // Activity 3: 16-line A1 Dialogue (8 pairs)
+    // Activity 3: 16-line Grade 1 / Early A1 Dialogue (8 pairs, no line numbers)
     const DIALOGUE_PAIRS = [
       {
         id: 'd1',
-        a: '1. Hi Leo! What did we learn about in Mr. Rocha’s English class today?',
-        b: '2. Hi Mia! We learned about natural landforms on Earth.'
+        a: "Hi! Do you like Mr. Rocha's class?",
+        b: "Yes! I love his class."
       },
       {
         id: 'd2',
-        a: '3. Yes! Which landform is very high and sometimes has snow on top?',
-        b: '4. That is a mountain! A hill is smaller than a mountain.'
+        a: "What did we learn today?",
+        b: "We learned about landforms."
       },
       {
         id: 'd3',
-        a: '5. Good job! And what do we call the low land between two mountains?',
-        b: '6. Mr. Rocha said low land between mountains is a valley.'
+        a: "Is a mountain very high?",
+        b: "Yes, it is very tall."
       },
       {
         id: 'd4',
-        a: '7. Right! Which landform has moving water that flows to the sea?',
-        b: '8. A river has moving water, while a lake has still water.'
+        a: "What is smaller than a mountain?",
+        b: "A hill is smaller."
       },
       {
         id: 'd5',
-        a: '9. What about the place with yellow sand right next to the ocean?',
-        b: '10. That is a beach! People love to swim and play on the sand.'
+        a: "Does a river have moving water?",
+        b: "Yes, the water moves fast."
       },
       {
         id: 'd6',
-        a: '11. And what is a piece of land with water all around it?',
-        b: '12. An island has water all around it. You need a boat to go there!'
+        a: "Is a desert wet or dry?",
+        b: "A desert is very dry."
       },
       {
         id: 'd7',
-        a: '13. Which landform is very dry and gets almost no rain?',
-        b: '14. A desert is very dry and hot during the day.'
+        a: "Where is the sand?",
+        b: "The sand is on the beach."
       },
       {
         id: 'd8',
-        a: '15. Which landform from Mr. Rocha’s class do you want to visit most?',
-        b: '16. I want to visit a sunny island beach with my family!'
+        a: "What has water all around it?",
+        b: "An island has water around it."
       }
     ];
 
